@@ -1,0 +1,9 @@
+{
+	"mensagem": { "id": "evento-ficticio-01", "lead_id": "lead-ficticio-01" },
+	"lead": { "id": "lead-ficticio-01", "empresa": "negocio-ficticio" },
+	"reserva": {
+		"id": "reserva-ficticia-01",
+		"lead_id": "lead-ficticio-01",
+		"estado": "pendente"
+	}
+}

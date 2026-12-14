@@ -2,28 +2,45 @@
 
 ## Decisão
 
-A Matriz permanece como núcleo do NEXUS: PostgreSQL, API e idempotência sustentam o MVP e suas garantias de operação.
+A base canônica é `nexus-ia-matriz-universal`, commit `70a4aa2`. Ela mantém
+Fastify/TypeScript na API, PostgreSQL nas migrations `001`–`006`, painel
+React/Vite, envelope HMAC, sessões persistidas, autorização por papel e
+idempotência de comandos.
 
-Hiberius é mantido como referência MIT para os fluxos de Calendar e OAuth. ZapFlow é mantido como referência MIT para decisões de UX. Essas referências orientam análise e desenho; o código do NEXUS continua pertencendo a este repositório.
+Hiberius MIT é apenas referência seletiva para Calendar/OAuth. ZapFlow MIT é
+apenas referência seletiva de UX. Nenhum desses projetos é dependência e
+nenhum código externo foi incorporado.
 
-MUSE não possui licença identificada para reutilização. Não há cópia de código do MUSE neste repositório e nenhuma incorporação fica autorizada por esta consolidação.
+MUSE não tem licença identificada para reutilização. Não há código do MUSE no
+alvo.
 
-## Escopo preservado
+## Invariantes preservados
 
-O MVP continua concentrado em atendimento, agenda, integrações necessárias e operação multi-tenant, com PostgreSQL, API e idempotência como bases técnicas. Não serão adicionados CRM, financeiro ou estoque nesta etapa.
+- `tenantId` é resolvido no servidor pelo vínculo autenticado da sessão ou
+  pelo executor/credencial do envelope; o payload não escolhe a empresa.
+- Todas as consultas de domínio recebem o `tenantId` autenticado e mantêm as
+  chaves compostas e referências do schema PostgreSQL.
+- Comandos do painel usam `Idempotency-Key`, hash da requisição, lock
+  transacional e recibo persistente por empresa/ator.
+- Migrations são aplicadas em ordem, com hash, lock advisory e rollback
+  transacional.
+- O workflow versionado é apenas a referência sanitizada inativa; não foram
+  trazidos os workflows antigos da base anterior.
 
-## Limites
+## Escopo e referências
 
-As referências externas não constituem dependências nem comprovam compatibilidade operacional. Qualquer uso futuro deve ser avaliado por licença, origem do código, segurança, manutenção e aderência ao contrato do MVP.
+O alvo contém somente a base versionada do commit correto e este registro de
+decisão. Não foram adicionados Supabase, SQLite, Baileys ou código de MUSE.
+CRM, financeiro e estoque não recebem novas integrações nesta consolidação.
 
-## Primeira versão entregue
+O caminho verificável é API autenticada → sessão/envelope → tenant derivado no
+servidor → autorização → operação PostgreSQL idempotente. Calendar/OAuth e a
+UX externa permanecem referências para uma fase posterior, sem alegação de
+integração operacional.
 
-Foram trazidos somente os arquivos versionados necessários da Matriz para o
-núcleo Node/n8n, PostgreSQL, migrations, prompts e testes. O painel, a
-migração de billing, infra de deploy, sessões locais e artefatos não foram
-copiados. As referências externas não adicionam código ao NEXUS.
+## Evidência e pendências
 
-O caminho normal verificável é: prompt multi-tenant → workflow de atendimento →
-consulta/criação de evento no Calendar → confirmação, com isolamento por
-`tenant_id` e deduplicação no buffer PostgreSQL. Testes locais cobrem as regras
-sem depender de credenciais ou serviços externos.
+As provas obrigatórias são `npm test`, `npm run test:g2`, `npm run test:g3`,
+`python3 checks/g3-ambientes.py`, `npm run check` e `git diff --check`.
+Testes que exigem PostgreSQL 16 descartável ou Docker devem ser reportados
+separadamente quando o ambiente não os disponibilizar.

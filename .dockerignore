@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!tsconfig*.json
+!api/
+!api/**
+!painel/
+!painel/**
+!banco/
+!banco/runtime-config.cjs
+!banco/migrate.mjs
+!banco/migrations/
+!banco/migrations/**

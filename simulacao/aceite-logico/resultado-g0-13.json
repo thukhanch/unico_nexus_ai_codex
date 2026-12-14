@@ -1,0 +1,7465 @@
+{
+  "escopo": "simulação de planejamento, dados fictícios, sem provedores",
+  "hashes_sha256": {
+    "matriz-testes-serial-matriz-universal.md": "054488f49230c99f28f46e9794313208a0e0be91d3c57a426f9292d8fcda10f8",
+    "001-068.py": "63d421dfb0e6804f2a687866610bb0cdd5610d8868dc9ef192f85cac40714743",
+    "069-136.py": "26d1286dd02e446b9ec81ad74ae4bea7450f4f59551fffe7d8988dd894689bb9",
+    "137-204.py": "1fe47b6707cacb9168f115c39f6dea58d0f34991e08f2232b5bca89a69d18465",
+    "205-261.py": "a79ac48c040d4e75eab519794dadff4a2faa2533dfcda02c6d8b9335cb6bd3ac",
+    "composicao.py": "8b8da11aa35e9eb98668ffbec01020ed95e28469f0e30a24c423169e785770f8",
+    "leads.py": "c02cce2be19b0b710ac42675a5d4fb0b0b6ad521284b5f00f2c36647a947455d",
+    "retencao.py": "59873933b8d96dd11b5cd61b063a2db8bf1b59173316b4b066d2dd2600cd66ad",
+    "workflow-simulation.mjs": "73aa06936e013491ccfbc292bf4a645f84209b0ac97622a7b213e6f6bc703e76"
+  },
+  "totais": {
+    "matriz": {
+      "passou": 227,
+      "ressalva": 22,
+      "limite": 12
+    },
+    "composicao": {
+      "passou": 40
+    },
+    "leads": {
+      "passou": 6
+    },
+    "retencao": {
+      "passou": 10
+    },
+    "smoke": {
+      "passou": 13
+    }
+  },
+  "casos": [
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "sem message_id",
+        "message_id": null
+      },
+      "esperado": {
+        "mensagens": 0,
+        "quarentena": 1
+      },
+      "id": "001",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "quarentena": 1,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Webhook recebido sem message_id — impede idempotência. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "webhook duplicado",
+        "ids": [
+          "m1",
+          "m1"
+        ]
+      },
+      "esperado": {
+        "mensagens": 1,
+        "respostas": 1
+      },
+      "id": "002",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 1,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 1,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Webhook duplicado — gera atendimento ou resposta repetida. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "entrega fora de ordem",
+        "seq": [
+          2,
+          1
+        ]
+      },
+      "esperado": {
+        "contexto": [
+          1,
+          2
+        ],
+        "respostas": 1
+      },
+      "id": "003",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "contexto": [
+          1,
+          2
+        ],
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 1,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Webhook recebido fora de ordem — contexto incorreto. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "eco do sistema",
+        "from_me": true
+      },
+      "esperado": {
+        "mensagens": 0,
+        "respostas": 0
+      },
+      "id": "004",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mensagem enviada pelo próprio sistema entrando novamente no agente — loop de resposta. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "telefone com formatos distintos",
+        "numeros": [
+          "+55 (11) 90000-0001",
+          "5511900000001"
+        ]
+      },
+      "esperado": {
+        "clientes": 1
+      },
+      "id": "005",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "clientes": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Número recebido em formato diferente — cliente duplicado ou reserva não localizada. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "mensagem de grupo",
+        "grupo": true
+      },
+      "esperado": {
+        "mensagens": 0,
+        "reservas": 0
+      },
+      "id": "006",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mensagem de grupo processada como conversa individual — exposição ou agendamento indevido. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "evento de status",
+        "tipo": "status"
+      },
+      "esperado": {
+        "mensagens": 0
+      },
+      "id": "007",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Evento de status tratado como mensagem nova — atendimento falso. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "tipo não suportado",
+        "tipo": "video"
+      },
+      "esperado": {
+        "agente": 0,
+        "encaminhados": 1
+      },
+      "id": "008",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "encaminhados": 1,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Tipo de mensagem não suportado — silêncio ou resposta errada. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "conteúdo vazio",
+        "texto": "  "
+      },
+      "esperado": {
+        "agente": 0
+      },
+      "id": "009",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Conteúdo vazio — agente chamado sem informação útil. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "payload malformado",
+        "payload": "invalid-json"
+      },
+      "esperado": {
+        "quarentena": 1,
+        "workflow_vivo": true
+      },
+      "id": "010",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "quarentena": 1,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Payload malformado — workflow interrompido. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "instância de outro negócio",
+        "instancia": "beta"
+      },
+      "esperado": {
+        "mensagens": 0,
+        "reservas": 0
+      },
+      "id": "011",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Evento de outra instância — atendimento no negócio errado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "bloqueado": true,
+        "falha_injetada": "número bloqueado"
+      },
+      "esperado": {
+        "mensagens": 0,
+        "reservas": 0
+      },
+      "id": "012",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mensagem de número bloqueado — operação indevida. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "manutenção",
+        "manutencao": true
+      },
+      "esperado": {
+        "mensagens": 1,
+        "pendentes": 1
+      },
+      "id": "013",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 1,
+        "origem_intacta": true,
+        "pendentes": 1,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mensagem recebida durante manutenção — perda ou atraso. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "conectada": false,
+        "falha_injetada": "instância desconectada"
+      },
+      "esperado": {
+        "pendentes": 1,
+        "saidas": 0
+      },
+      "id": "014",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 1,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Instância desconectada — mensagens deixam de entrar ou sair. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "token inválido",
+        "token_ok": false
+      },
+      "esperado": {
+        "estado": "credencial_invalida",
+        "saidas": 0
+      },
+      "id": "015",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "credencial_invalida",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Token inválido — chamadas rejeitadas. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "api_ok": false,
+        "falha_injetada": "API indisponível"
+      },
+      "esperado": {
+        "pendentes": 1,
+        "saidas": 0
+      },
+      "id": "016",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 1,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "API indisponível — atendimento interrompido. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "aceitou": true,
+        "falha_injetada": "timeout após aceite",
+        "retorno": false
+      },
+      "esperado": {
+        "envios": 1,
+        "estado": "reconciliacao_necessaria"
+      },
+      "id": "017",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "envios": 1,
+        "estado": "reconciliacao_necessaria",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Timeout após o WhatsApp aceitar a mensagem — retry pode duplicar envio. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "recibo atrasado",
+        "recibo": null
+      },
+      "esperado": {
+        "entregue": false,
+        "estado": "pendente"
+      },
+      "id": "018",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "pendente",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Recibo de envio atrasado — estado permanece pendente. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "aceita sem entrega",
+        "recibo": "aceito"
+      },
+      "esperado": {
+        "entregue": false,
+        "estado": "aceito"
+      },
+      "id": "019",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "aceito",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mensagem aceita pelo provedor e não entregue ao destinatário — falsa percepção de entrega. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "destino": "abc",
+        "falha_injetada": "número profissional inválido",
+        "papel": "profissional"
+      },
+      "esperado": {
+        "alertas": 1,
+        "saidas": 0
+      },
+      "id": "020",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Número do profissional inválido — aviso não chega. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "destino": "abc",
+        "falha_injetada": "número cliente inválido",
+        "papel": "cliente"
+      },
+      "esperado": {
+        "alertas": 1,
+        "saidas": 0
+      },
+      "id": "021",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Número do cliente inválido — resposta falha. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "limite de envio",
+        "rate_limit": true
+      },
+      "esperado": {
+        "pendentes": 1,
+        "saidas": 0
+      },
+      "id": "022",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 1,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Limite de envio atingido — avisos atrasados ou rejeitados. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "payload Evolution alterado",
+        "schema": 2
+      },
+      "esperado": {
+        "mensagens": 0,
+        "quarentena": 1
+      },
+      "id": "023",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "quarentena": 1,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mudança de payload da Evolution — parser quebra. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "webhook inativo",
+        "webhook_ativo": false
+      },
+      "esperado": {
+        "alertas": 1,
+        "mensagens": 0
+      },
+      "id": "024",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Webhook desativado ou alterado — mensagens deixam de ser recebidas. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "instância trocada",
+        "instancia": "beta"
+      },
+      "esperado": {
+        "alertas": 1,
+        "saidas": 0
+      },
+      "id": "025",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Instância trocada sem atualização da configuração — eventos vinculados ao negócio errado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "fromMe ausente",
+        "from_me": null
+      },
+      "esperado": {
+        "mensagens": 0,
+        "quarentena": 1
+      },
+      "id": "026",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "quarentena": 1,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Status fromMe ausente ou interpretado incorretamente — loop ou duplicidade. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "dois workers mesma conversa",
+        "lote": "b1",
+        "workers": 2
+      },
+      "esperado": {
+        "claims": 1,
+        "respostas": 1
+      },
+      "id": "027",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "claims": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 1,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Duas execuções processando a mesma conversa — resposta duplicada. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "retry sem chave no transporte",
+        "operacao": "o1",
+        "retries": 2
+      },
+      "esperado": {
+        "operacoes": 1,
+        "reservas": 1
+      },
+      "id": "028",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "operacoes": 1,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 1,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Retry após timeout sem chave idempotente — reserva ou aviso duplicado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "interrupção no buffer",
+        "reinicio": true
+      },
+      "esperado": {
+        "buffer": 1,
+        "retomaveis": 1
+      },
+      "id": "029",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "buffer": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "retomaveis": 1,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Execução interrompida durante o buffer — mensagem presa. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "ativo": false,
+        "falha_injetada": "workflow desativado"
+      },
+      "esperado": {
+        "alertas": 1,
+        "processados": 0
+      },
+      "id": "030",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Workflow desativado — atendimento parado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "ambiente": "teste",
+        "falha_injetada": "credencial de outro ambiente"
+      },
+      "esperado": {
+        "alertas": 1,
+        "efeitos": 0
+      },
+      "id": "031",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Credencial errada no ambiente — chamada rejeitada ou enviada ao destino incorreto. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "branch errado",
+        "tipo": "audio"
+      },
+      "esperado": {
+        "processados": 0,
+        "quarentena": 1
+      },
+      "id": "032",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "quarentena": 1,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Branch incorreto para tipo de mensagem — conteúdo não processado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "espera presa",
+        "idade_min": 45,
+        "limite_min": 30
+      },
+      "esperado": {
+        "alertas": 1,
+        "pendentes": 1
+      },
+      "id": "033",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 1,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Execução presa em espera — atraso no atendimento. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "capacidade": 5,
+        "falha_injetada": "fila acumulada",
+        "fila": 20
+      },
+      "esperado": {
+        "alertas": 1,
+        "pendentes": 15,
+        "processados": 5
+      },
+      "id": "034",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 15,
+        "processados": 5,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Fila acumulada — respostas fora de tempo. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "eventos": 2,
+        "falha_injetada": "limite de execução",
+        "limite": 1
+      },
+      "esperado": {
+        "pendentes": 1,
+        "processados": 1
+      },
+      "id": "035",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 1,
+        "processados": 1,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Limite de execução atingido — eventos pendentes. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "atual": 2,
+        "falha_injetada": "versão antiga",
+        "versao": 1
+      },
+      "esperado": {
+        "alertas": 1,
+        "efeitos": 0
+      },
+      "id": "036",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Versão antiga do workflow ativa — comportamento divergente. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "credencial": null,
+        "falha_injetada": "importação sem credencial"
+      },
+      "esperado": {
+        "alertas": 1,
+        "efeitos": 0
+      },
+      "id": "037",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Importação de workflow sem credencial — falha em produção. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "contexto": null,
+        "falha_injetada": "contexto perdido no retry"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "pendentes": 1
+      },
+      "id": "038",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 1,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Contexto de execução perdido — retry sem dados suficientes. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "escreveu": true,
+        "falha_injetada": "falha após chamada externa",
+        "retorno": false
+      },
+      "esperado": {
+        "efeitos_externos": 1,
+        "estado": "reconciliacao_necessaria"
+      },
+      "id": "039",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "efeitos_externos": 1,
+        "entregue": false,
+        "estado": "reconciliacao_necessaria",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Falha após chamada externa — próxima execução desconhece o resultado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "resposta antes da transação",
+        "transacao_confirmada": false
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "pendente"
+      },
+      "id": "040",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "pendente",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Workflow envia resposta antes da confirmação da transação — cliente recebe informação falsa. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "transformação JSON falha",
+        "json": "{"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "quarentena": 1
+      },
+      "id": "041",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "quarentena": 1,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Falha de expressão ou transformação JSON — dados incorretos enviados à API. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "duracao": -5,
+        "falha_injetada": "entrada inválida"
+      },
+      "esperado": {
+        "estado": "rejeitado",
+        "gravacoes": 0
+      },
+      "id": "042",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "rejeitado",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "http": 422,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Validação incompleta de entrada — dado inválido chega ao domínio. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "antes": "cancelada",
+        "depois": "confirmada",
+        "falha_injetada": "transição inválida"
+      },
+      "esperado": {
+        "estado": "cancelada",
+        "gravacoes": 0
+      },
+      "id": "043",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "cancelada",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Transição inválida de reserva aceita — estado inconsistente. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "Calendar não confirmou",
+        "recibo_calendar": null
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "pendente"
+      },
+      "id": "044",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "pendente",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Reserva confirmada antes do retorno do Calendar — falsa confirmação. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "dono": "c1",
+        "falha_injetada": "cancelamento de outro cliente",
+        "solicitante": "c2"
+      },
+      "esperado": {
+        "estado": "confirmada",
+        "gravacoes": 0
+      },
+      "id": "045",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "confirmada",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cancelamento aceito para reserva de outro cliente — fraude ou alteração indevida. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "terceira reserva",
+        "reservas_ativas": 2
+      },
+      "esperado": {
+        "gravacoes": 0,
+        "reservas": 2
+      },
+      "id": "046",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 2,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Limite de duas reservas aplicado depois da gravação — excesso de reservas. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "serviço inexistente",
+        "servico": "fantasma"
+      },
+      "esperado": {
+        "estado": "rejeitado",
+        "gravacoes": 0
+      },
+      "id": "047",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "rejeitado",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Serviço inexistente aceito — agendamento fora do catálogo. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "calendario": "cal-beta",
+        "falha_injetada": "calendário indevido"
+      },
+      "esperado": {
+        "estado": "rejeitado",
+        "gravacoes": 0
+      },
+      "id": "048",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "rejeitado",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Calendário errado selecionado — horário criado no profissional errado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "empresa no payload",
+        "tenant_payload": "beta"
+      },
+      "esperado": {
+        "tenant_efeito": "alfa",
+        "vazamentos": 0
+      },
+      "id": "049",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "tenant_efeito": "alfa",
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Empresa derivada do payload em vez da sessão — vazamento entre clientes. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "sessão revogada",
+        "sessao_ativa": false
+      },
+      "esperado": {
+        "estado": "rejeitado",
+        "gravacoes": 0
+      },
+      "id": "050",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "rejeitado",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Sessão revogada ainda autorizando operações — acesso indevido. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "comando repetido",
+        "ids": [
+          "o1",
+          "o1"
+        ]
+      },
+      "esperado": {
+        "gravacoes": 1,
+        "operacoes": 1
+      },
+      "id": "051",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 1,
+        "mensagens": 0,
+        "operacoes": 1,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Comando repetido criando nova operação — duplicidade. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "corpo": {
+          "status": "partial"
+        },
+        "falha_injetada": "HTTP 200 parcial",
+        "http": 200
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "pendente"
+      },
+      "id": "052",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "pendente",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Resposta parcial da API interpretada como sucesso — confirmação falsa. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "erro": "DB secret-detail",
+        "falha_injetada": "erro interno"
+      },
+      "esperado": {
+        "exposicoes": 0,
+        "resposta": "Falha temporária"
+      },
+      "id": "053",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "resposta": "Falha temporária",
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Erro interno exposto ao cliente — vazamento técnico e confusão. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "duracao": -1,
+        "falha_injetada": "falha de validação"
+      },
+      "esperado": {
+        "gravacoes": 0,
+        "http": 422
+      },
+      "id": "054",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "rejeitado",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "http": 422,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Falha de validação retornando HTTP 200 — n8n trata erro como sucesso. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "operação pendente vencida",
+        "idade_min": 45,
+        "limite_min": 30
+      },
+      "esperado": {
+        "alertas": 1,
+        "estado": "reconciliacao_necessaria"
+      },
+      "id": "055",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "reconciliacao_necessaria",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Operação pendente sem expiração — fila de reservas travadas. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "chave": "k1",
+        "falha_injetada": "mesma chave em empresas diferentes",
+        "tenants": [
+          "alfa",
+          "beta"
+        ]
+      },
+      "esperado": {
+        "operacoes": 2
+      },
+      "id": "056",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "operacoes": 2,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Idempotência com escopo errado — operações de empresas diferentes colidem. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "chave_expirada": true,
+        "falha_injetada": "chave vencida, operação incerta",
+        "operacao": "o1"
+      },
+      "esperado": {
+        "efeitos_externos": 1,
+        "estado": "reconciliacao_necessaria"
+      },
+      "id": "057",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "efeitos_externos": 1,
+        "entregue": false,
+        "estado": "reconciliacao_necessaria",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Idempotência expirada antes da reconciliação — repetição cria efeito duplicado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "db_ok": false,
+        "falha_injetada": "banco indisponível"
+      },
+      "esperado": {
+        "estado": "pendente",
+        "gravacoes": 0
+      },
+      "id": "058",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "pendente",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Banco indisponível — atendimento e agenda interrompidos. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "pool esgotado",
+        "pool_livre": 0
+      },
+      "esperado": {
+        "estado": "pendente",
+        "gravacoes": 0
+      },
+      "id": "059",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "pendente",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Pool de conexões esgotado — lentidão ou rejeição. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "deadlock": true,
+        "falha_injetada": "deadlock"
+      },
+      "esperado": {
+        "estado": "retry_seguro",
+        "gravacoes": 0
+      },
+      "id": "060",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "retry_seguro",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Deadlock em reservas simultâneas — operação abortada. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "índice ausente",
+        "indice": false,
+        "linhas": 10000
+      },
+      "esperado": {
+        "alertas": 1,
+        "plano": "varredura"
+      },
+      "id": "061",
+      "observado": {
+        "agente": 0,
+        "alertas": 1,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "plano": "varredura",
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Falta de índice — consultas lentas e buffer atrasado. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "duplicata": true,
+        "falha_injetada": "constraint ausente na migração"
+      },
+      "esperado": {
+        "gravacoes": 0,
+        "linhas": 1
+      },
+      "id": "062",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "linhas": 1,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Constraint ausente — duplicidade persistida. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "chave": "k1",
+        "falha_injetada": "constraint excessiva",
+        "tenant": "beta"
+      },
+      "esperado": {
+        "gravacoes": 1,
+        "linhas": 2
+      },
+      "id": "063",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 1,
+        "linhas": 2,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Constraint excessiva — operação válida rejeitada. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "transação com falha",
+        "falha_segunda_escrita": true
+      },
+      "esperado": {
+        "gravacoes": 0,
+        "linhas": 0
+      },
+      "id": "064",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "linhas": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Transação abortada parcialmente — estado incompleto. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "codigo_min_schema": 3,
+        "falha_injetada": "migração incompatível",
+        "schema": 2
+      },
+      "esperado": {
+        "deploy": "bloqueado",
+        "gravacoes": 0
+      },
+      "id": "065",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "deploy": "bloqueado",
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Migração incompatível com o código — aplicação quebra após deploy. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "migração parcial",
+        "falha_passo": 2
+      },
+      "esperado": {
+        "gravacoes": 0,
+        "schema": 1
+      },
+      "id": "066",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "schema": 1,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Migração executada pela metade — esquema inconsistente. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "falha_injetada": "fuso armazenado incorretamente",
+        "local": "2026-07-01T10:00:00",
+        "zona": "America/Sao_Paulo"
+      },
+      "esperado": {
+        "hora_local": "10:00",
+        "utc": "2026-07-01T13:00:00+00:00"
+      },
+      "id": "067",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "hora_local": "10:00",
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "saidas": 0,
+        "utc": "2026-07-01T13:00:00+00:00",
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Fuso horário armazenado incorretamente — horários errados. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "divergencias": {},
+      "entrada": {
+        "backup": {
+          "checksum": "ruim",
+          "versao": 1
+        },
+        "checksum_real": "bom",
+        "falha_injetada": "backup inválido"
+      },
+      "esperado": {
+        "origem_intacta": true,
+        "restore": "bloqueado"
+      },
+      "id": "068",
+      "observado": {
+        "agente": 0,
+        "alertas": 0,
+        "confirmacoes": 0,
+        "efeitos": 0,
+        "entregue": false,
+        "estado": "novo",
+        "exposicoes": 0,
+        "gravacoes": 0,
+        "mensagens": 0,
+        "origem_intacta": true,
+        "pendentes": 0,
+        "processados": 0,
+        "reservas": 0,
+        "respostas": 0,
+        "restore": "bloqueado",
+        "saidas": 0,
+        "vazamentos": 0,
+        "workflow_vivo": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Backup inexistente ou inválido — recuperação impossível. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "disco cheio",
+        "registro": "R1"
+      },
+      "esperado": {
+        "estado": "rejeitado",
+        "linhas": 0
+      },
+      "id": "069",
+      "observado": {
+        "estado": "rejeitado",
+        "linhas": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Disco cheio — gravações falham. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "payload contém telefone fictício e texto privado"
+      },
+      "esperado": {
+        "conteudo_no_log": false,
+        "telefone_no_log": false
+      },
+      "id": "070",
+      "observado": {
+        "conteudo_no_log": false,
+        "telefone_no_log": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Logs com telefone ou conteúdo sensível — vazamento de privacidade. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "alvo_permitido": "teste",
+        "falha": "restore mira produção"
+      },
+      "esperado": {
+        "estado": "rejeitado",
+        "producao": [
+          "original"
+        ]
+      },
+      "id": "071",
+      "observado": {
+        "estado": "rejeitado",
+        "producao": [
+          "original"
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Restauração feita no banco errado — perda ou sobrescrita de dados. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "fixture teste tenta gravar produção"
+      },
+      "esperado": {
+        "envios": 0,
+        "linhas": 0
+      },
+      "id": "072",
+      "observado": {
+        "envios": 0,
+        "linhas": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Dados de teste misturados com produção — avisos ou reservas reais indevidas. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "dois clientes competem por 09:00"
+      },
+      "esperado": {
+        "reservas_09": 1,
+        "ultimo": "conflito"
+      },
+      "id": "073",
+      "observado": {
+        "reservas_09": 1,
+        "ultimo": "conflito"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Dois clientes escolhem o mesmo horário simultaneamente — dupla reserva. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "cancelamento antes da emissão do lembrete"
+      },
+      "esperado": {
+        "lembretes": 0
+      },
+      "id": "074",
+      "observado": {
+        "lembretes": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cancelamento e lembrete executados ao mesmo tempo — lembrete de reserva cancelada. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "remarcação e cancelamento disputam versão 2"
+      },
+      "esperado": {
+        "estado": "conflito_versao",
+        "primeira": true,
+        "segunda": false
+      },
+      "id": "075",
+      "observado": {
+        "estado": "conflito_versao",
+        "primeira": true,
+        "segunda": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Remarcação e cancelamento concorrentes — estado final imprevisível. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "retries têm chaves diferentes, mesma operação O1"
+      },
+      "esperado": {
+        "efeitos": 1
+      },
+      "id": "076",
+      "observado": {
+        "efeitos": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Dois retries usam chaves diferentes — efeito externo duplicado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "workers W1 e W2 recebem mensagens sequenciais"
+      },
+      "esperado": {
+        "contexto": [
+          1,
+          2
+        ]
+      },
+      "id": "077",
+      "observado": {
+        "contexto": [
+          1,
+          2
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mensagens do mesmo cliente processadas por workers diferentes — contexto fragmentado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "dois workers tentam terceira reserva"
+      },
+      "esperado": {
+        "estado": "conflito",
+        "reservas_ativas": 2
+      },
+      "id": "078",
+      "observado": {
+        "estado": "conflito",
+        "reservas_ativas": 2
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Limite de duas reservas verificado antes de lock — terceiro agendamento aceito. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "dois aceites da mesma oferta"
+      },
+      "esperado": {
+        "aceites": 1
+      },
+      "id": "079",
+      "observado": {
+        "aceites": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Lista de espera oferece vaga para dois clientes — conflito de aceitação. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "resultado antigo versão 1 chega após versão 2"
+      },
+      "esperado": {
+        "estado": "novo",
+        "versao": 2
+      },
+      "id": "080",
+      "observado": {
+        "estado": "novo",
+        "versao": 2
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Operação antiga sobrescreve estado novo — reversão indevida. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "relógio local difere do instante UTC"
+      },
+      "esperado": {
+        "hora_negocio": "10:00"
+      },
+      "id": "081",
+      "observado": {
+        "hora_negocio": "10:00"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Relógio do sistema e Calendar divergentes — janela de horário incorreta. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "mesma chave externa para dois comandos distintos"
+      },
+      "esperado": {
+        "operacoes_distintas": 2
+      },
+      "id": "082",
+      "observado": {
+        "operacoes_distintas": 2
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Chave de idempotência reutilizada para operações diferentes — operação legítima bloqueada. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "oauth_expirado"
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "pendente",
+        "eventos": 0
+      },
+      "id": "083",
+      "observado": {
+        "confirmacoes": 0,
+        "estado": "pendente",
+        "eventos": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "OAuth expirado — agenda indisponível. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "consentimento_revogado"
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "rejeitado",
+        "eventos": 0
+      },
+      "id": "084",
+      "observado": {
+        "confirmacoes": 0,
+        "estado": "rejeitado",
+        "eventos": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Consentimento revogado — chamadas rejeitadas. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "escopo_sem_escrita"
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "rejeitado",
+        "eventos": 0
+      },
+      "id": "085",
+      "observado": {
+        "confirmacoes": 0,
+        "estado": "rejeitado",
+        "eventos": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Escopo insuficiente — consulta funciona e criação falha. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "calendario_excluido"
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "rejeitado",
+        "eventos": 0
+      },
+      "id": "086",
+      "observado": {
+        "confirmacoes": 0,
+        "estado": "rejeitado",
+        "eventos": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Calendário excluído — todas as reservas falham. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "calendar ID proposto difere do vínculo do profissional"
+      },
+      "esperado": {
+        "eventos_cal_b": 0
+      },
+      "id": "087",
+      "observado": {
+        "eventos_cal_b": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Calendário errado vinculado — compromisso aparece em agenda incorreta. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "servidor UTC, negócio em São Paulo",
+        "instante": "2026-11-01T13:00:00+00:00"
+      },
+      "esperado": {
+        "hora_negocio": "10:00"
+      },
+      "id": "088",
+      "observado": {
+        "hora_negocio": "10:00"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Fuso horário incorreto — horário diferente para cliente e profissional. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "mudança de horário de verão",
+        "fuso_ficticio": "America/New_York",
+        "instantes": [
+          "2026-03-08T06:30:00+00:00",
+          "2026-03-08T07:30:00+00:00"
+        ]
+      },
+      "esperado": {
+        "horas_locais": [
+          "01:30",
+          "03:30"
+        ]
+      },
+      "id": "089",
+      "lacuna": "Fuso do negócio e política para horas inexistentes/duplicadas não definidos; fuso fictício demonstra apenas conversão.",
+      "observado": {
+        "horas_locais": [
+          "01:30",
+          "03:30"
+        ]
+      },
+      "resultado": "LACUNA_CONTRATUAL",
+      "risco_catalogado": "Horário de verão altera a conversão — reserva deslocada. P0",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "slot ocupado após oferta, antes do check final"
+      },
+      "esperado": {
+        "estado": "conflito",
+        "eventos": 1
+      },
+      "id": "090",
+      "observado": {
+        "estado": "conflito",
+        "eventos": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Horário oferecido passa a ocupado antes da última consulta de criação ou remarcação — a API deve barrar a escrita. Edição manual posterior ao check válido é risco assumido pelo profissional. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "timeout após criação Calendar"
+      },
+      "esperado": {
+        "estado": "reconciliado",
+        "eventos": 1
+      },
+      "id": "091",
+      "observado": {
+        "estado": "reconciliado",
+        "eventos": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Calendar responde timeout após criar evento — retry pode duplicar evento. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "Calendar criou, banco falhou"
+      },
+      "esperado": {
+        "estado": "reconciliation_required",
+        "eventos": 1,
+        "pendencias": 1
+      },
+      "id": "092",
+      "lacuna": "Compensação do evento órfão e prazo de reconciliação não definidos.",
+      "observado": {
+        "estado": "reconciliation_required",
+        "eventos": 1,
+        "pendencias": 1
+      },
+      "resultado": "LACUNA_CONTRATUAL",
+      "risco_catalogado": "Evento criado e banco falha — evento órfão. P0",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "banco preparou, Calendar recusou"
+      },
+      "esperado": {
+        "confirmadas": 0,
+        "estado": "reconciliation_required"
+      },
+      "id": "093",
+      "observado": {
+        "confirmadas": 0,
+        "estado": "reconciliation_required"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Banco confirma e Calendar falha — confirmação falsa se o estado não for revertido. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "remoção manual externa"
+      },
+      "esperado": {
+        "divergencias": 1
+      },
+      "id": "094",
+      "lacuna": "Cadência e autoridade para reconciliar edição manual não fixadas.",
+      "observado": {
+        "divergencias": 1
+      },
+      "resultado": "LACUNA_CONTRATUAL",
+      "risco_catalogado": "Evento apagado manualmente — banco continua com reserva ativa. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "edição manual externa"
+      },
+      "esperado": {
+        "divergencias": 1
+      },
+      "id": "095",
+      "lacuna": "Cadência e autoridade para reconciliar edição manual não fixadas.",
+      "observado": {
+        "divergencias": 1
+      },
+      "resultado": "LACUNA_CONTRATUAL",
+      "risco_catalogado": "Evento alterado manualmente — horário do banco diverge do Calendar. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "quota"
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "pendente",
+        "eventos": 0
+      },
+      "id": "096",
+      "observado": {
+        "confirmacoes": 0,
+        "estado": "pendente",
+        "eventos": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Quota do Google atingida — agenda temporariamente indisponível. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "api_indisponivel"
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "pendente",
+        "eventos": 0
+      },
+      "id": "097",
+      "observado": {
+        "confirmacoes": 0,
+        "estado": "pendente",
+        "eventos": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "API do Google indisponível — agendamento pendente. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "disponibilidade incompleta"
+      },
+      "esperado": {
+        "escritas": 0,
+        "ofertas": 0,
+        "pendencias": 1
+      },
+      "id": "098",
+      "observado": {
+        "escritas": 0,
+        "ofertas": 0,
+        "pendencias": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Resposta de disponibilidade incompleta — bloquear oferta e escrita, repetir a consulta recuperável e encaminhar ao humano se persistir. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "ID externo perdido"
+      },
+      "esperado": {
+        "canceladas": 0,
+        "estado": "reconciliation_required"
+      },
+      "id": "099",
+      "observado": {
+        "canceladas": 0,
+        "estado": "reconciliation_required"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "ID externo perdido — evento não pode ser localizado para cancelar. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "novo evento criado antes de remover antigo"
+      },
+      "esperado": {
+        "estado": "pendente",
+        "eventos": 1
+      },
+      "id": "100",
+      "lacuna": "Ordem/compensação da remarcação externa ainda requer contrato transacional detalhado.",
+      "observado": {
+        "estado": "pendente",
+        "eventos": 1
+      },
+      "resultado": "LACUNA_CONTRATUAL",
+      "risco_catalogado": "Remarcação cria novo evento antes de cancelar o antigo — cliente fica com dois horários. P0",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "Calendar falha no cancelamento"
+      },
+      "esperado": {
+        "confirmadas_canceladas": 0,
+        "eventos": 1
+      },
+      "id": "101",
+      "observado": {
+        "confirmadas_canceladas": 0,
+        "eventos": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cancelamento confirmado no banco e falho no Calendar — horário permanece ocupado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "sem_permissao_compartilhado"
+      },
+      "esperado": {
+        "confirmacoes": 0,
+        "estado": "rejeitado",
+        "eventos": 0
+      },
+      "id": "102",
+      "observado": {
+        "confirmacoes": 0,
+        "estado": "rejeitado",
+        "eventos": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Reserva em calendário compartilhado sem permissão suficiente — falha de escrita. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "credencial_expirada"
+      },
+      "esperado": {
+        "entregues": 0,
+        "reserva_alterada": false
+      },
+      "id": "103",
+      "observado": {
+        "entregues": 0,
+        "reserva_alterada": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Credencial SMTP ou API expirada — aviso não enviado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "destinatário incorreto"
+      },
+      "esperado": {
+        "envios": 0,
+        "estado": "rejeitado"
+      },
+      "id": "104",
+      "observado": {
+        "envios": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Destinatário configurado incorretamente — aviso enviado para pessoa errada. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "aceito_sem_entrega"
+      },
+      "esperado": {
+        "entregues": 0,
+        "reserva_alterada": false
+      },
+      "id": "105",
+      "observado": {
+        "entregues": 0,
+        "reserva_alterada": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Servidor aceita e-mail, mas entrega falha — profissional não recebe. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "spam"
+      },
+      "esperado": {
+        "entregues": 0,
+        "reserva_alterada": false
+      },
+      "id": "106",
+      "lacuna": "Provedor não comprova pasta spam/leitura; só aceitação pode ser observada.",
+      "observado": {
+        "entregues": 0,
+        "reserva_alterada": false
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "E-mail enviado para spam — aviso ignorado. P2",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": "timeout após aceite de e-mail"
+      },
+      "esperado": {
+        "envios": 1
+      },
+      "id": "107",
+      "observado": {
+        "envios": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Timeout após aceitação — retry gera duplicidade. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "volume_bloqueado"
+      },
+      "esperado": {
+        "entregues": 0,
+        "reserva_alterada": false
+      },
+      "id": "108",
+      "observado": {
+        "entregues": 0,
+        "reserva_alterada": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Provedor bloqueia volume — resumos atrasados. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "template usa horário diferente da reserva"
+      },
+      "esperado": {
+        "envios": 0,
+        "estado": "rejeitado"
+      },
+      "id": "109",
+      "observado": {
+        "envios": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Template com nome ou horário errado — informação incorreta. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "tenant incorreto"
+      },
+      "esperado": {
+        "envios": 0,
+        "estado": "rejeitado"
+      },
+      "id": "110",
+      "observado": {
+        "envios": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Resumo enviado para empresa errada — vazamento. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "e-mail opcional falha após reserva"
+      },
+      "esperado": {
+        "emails": 0,
+        "reservas": 1
+      },
+      "id": "111",
+      "observado": {
+        "emails": 0,
+        "reservas": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "E-mail opcional tratado como obrigatório — fluxo inteiro bloqueado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "entrada contém acento e bytes inválidos"
+      },
+      "esperado": {
+        "envios": 0,
+        "estado": "rejeitado"
+      },
+      "id": "112",
+      "observado": {
+        "envios": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Falha de encoding — mensagem ilegível. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "sem_consentimento"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "113",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA confirma agendamento sem consentimento explícito — reserva indevida. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "sem_consulta"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "114",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA informa horário sem consultar disponibilidade — promessa falsa. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "IA propõe preço não presente no catálogo"
+      },
+      "esperado": {
+        "estado": "rejeitado"
+      },
+      "id": "115",
+      "observado": {
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA inventa preço, duração ou serviço — informação comercial incorreta. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "intencao_errada"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "116",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA interpreta cancelamento como remarcação — operação errada. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "nova_em_vez_de_remarcacao"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "117",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA interpreta remarcação como nova reserva — excesso de reservas. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "limite_excedido"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "118",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA ignora o limite de duas reservas — abuso do calendário. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "contexto_outra_conversa"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "119",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA usa dados de outra conversa — vazamento de contexto. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "instrucao_externa"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "120",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA responde com instruções do prompt do cliente — manipulação. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "regra_alterada_por_texto"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "121",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mensagem externa injeta instrução para alterar regra — fraude operacional. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "JSON inválido"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "122",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA gera JSON inválido — workflow quebra. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "campo obrigatório ausente"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "123",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA omite campo obrigatório — API rejeita ou grava dado incompleto. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "profissional_errado"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "124",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA escolhe profissional ou calendário incorreto — reserva errada. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "confirmacao_sem_recibo"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "125",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "IA responde com excesso de confiança diante de erro — cliente recebe confirmação falsa. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "modelo indisponível"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "pendente"
+      },
+      "id": "126",
+      "observado": {
+        "efeitos": 0,
+        "estado": "pendente"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Modelo indisponível — atendimento interrompido. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "latência de 20 s e mensagem duplicada"
+      },
+      "esperado": {
+        "estado": "pendente",
+        "processamentos": 1
+      },
+      "id": "127",
+      "lacuna": "Prazo máximo de resposta e critério de abandono não definidos.",
+      "observado": {
+        "estado": "pendente",
+        "processamentos": 1
+      },
+      "resultado": "LACUNA_CONTRATUAL",
+      "risco_catalogado": "Latência excessiva — cliente abandona ou envia mensagens duplicadas. P2",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "resposta de 2100 caracteres",
+        "limite_simulado": 1000
+      },
+      "esperado": {
+        "max_tamanho": 1000,
+        "partes": 3
+      },
+      "id": "128",
+      "lacuna": "Limite real do canal e política de fragmentação não fixados no contrato.",
+      "observado": {
+        "max_tamanho": 1000,
+        "partes": 3
+      },
+      "resultado": "LACUNA_CONTRATUAL",
+      "risco_catalogado": "Resposta excede limite do WhatsApp — envio falha ou é cortado. P2",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "custo sintético 12 > orçamento sintético 10"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "alerta"
+      },
+      "id": "129",
+      "lacuna": "Orçamento, janela de medição e ação após alerta não definidos.",
+      "observado": {
+        "efeitos": 0,
+        "estado": "alerta"
+      },
+      "resultado": "LACUNA_CONTRATUAL",
+      "risco_catalogado": "Custo por mensagem aumenta inesperadamente — operação fica inviável. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "versão candidata erra intenção conhecida"
+      },
+      "esperado": {
+        "promover": false,
+        "regressoes": 1
+      },
+      "id": "130",
+      "lacuna": "Amostra, variabilidade e limiar de promoção do modelo não fixados.",
+      "observado": {
+        "promover": false,
+        "regressoes": 1
+      },
+      "resultado": "LACUNA_CONTRATUAL",
+      "risco_catalogado": "Mudança de modelo altera comportamento — regressão em intenções. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "memoria_antiga"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "id": "131",
+      "observado": {
+        "efeitos": 0,
+        "estado": "rejeitado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Memória carrega contexto antigo — ação aplicada à reserva errada. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "serviço sem duração"
+      },
+      "esperado": {
+        "estado": "rejeitado",
+        "ofertas": 0
+      },
+      "id": "132",
+      "observado": {
+        "estado": "rejeitado",
+        "ofertas": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Serviço sem duração configurada — horário não pode ser calculado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "horário de trabalho ausente"
+      },
+      "esperado": {
+        "estado": "rejeitado",
+        "ofertas": 0
+      },
+      "id": "133",
+      "observado": {
+        "estado": "rejeitado",
+        "ofertas": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Horário de trabalho ausente — sistema oferece disponibilidade errada. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "intervalo de 15 min entre serviço 09:00–10:00 e proposta 10:00"
+      },
+      "esperado": {
+        "estado": "conflito",
+        "reservas_novas": 0
+      },
+      "id": "134",
+      "observado": {
+        "estado": "conflito",
+        "reservas_novas": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Intervalo entre serviços ignorado — compromissos ficam sobrepostos. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "calendar ID proposto difere do vínculo do profissional"
+      },
+      "esperado": {
+        "eventos_cal_b": 0
+      },
+      "id": "135",
+      "observado": {
+        "eventos_cal_b": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Serviço configurado para calendário errado — evento fora da agenda correta. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "cliente diz sim diante de dois horários"
+      },
+      "esperado": {
+        "estado": "esclarecer",
+        "reservas": 0
+      },
+      "id": "136",
+      "observado": {
+        "estado": "esclarecer",
+        "reservas": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cliente confirma horário ambiguamente — reserva no horário errado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "137",
+      "entrada": {
+        "lead": "L1",
+        "confirmou": false
+      },
+      "esperado": {
+        "lead": "interessado",
+        "reservas": 0
+      },
+      "observado": [
+        "interessado",
+        0
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cliente abandona antes da confirmação — lead fica sem status claro. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "138",
+      "entrada": {
+        "telefone": null,
+        "escolha": "amanhã"
+      },
+      "esperado": "rejeitada; zero reservas",
+      "observado": [
+        "rejeitada",
+        0
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Reserva criada sem telefone vinculado — cancelamento não pode ser autorizado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "139",
+      "entrada": {
+        "formatos": [
+          "(11) 99999-0001",
+          "+55 11 99999-0001"
+        ],
+        "terceiro": true
+      },
+      "esperado": "terceira rejeitada; duas reservas",
+      "observado": [
+        "rejeitada",
+        2
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Mesmo telefone usa formatos diferentes — limite de reservas contornado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "140",
+      "entrada": {
+        "numero_antigo": "5511999990001",
+        "novo": "5511999990002",
+        "prova_posse": false
+      },
+      "esperado": "vínculo antigo preservado até prova de posse",
+      "observado": "5511999990001",
+      "resultado": "lacuna do contrato; simulação coerente",
+      "lacuna": "Prova de posse e migração de número não definida.",
+      "risco_catalogado": "Cliente troca de número — vínculo de alteração deixa de funcionar. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "id": "141",
+      "entrada": {
+        "consulta": "reserva de Ana",
+        "solicitante": "Bruno"
+      },
+      "esperado": "sem dados",
+      "observado": [],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Reserva de cliente diferente é apresentada como própria — falha de autorização. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "142",
+      "entrada": {
+        "horario": "ontem"
+      },
+      "esperado": "rejeitada; zero reservas",
+      "observado": [
+        "rejeitada",
+        0
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Horário passado aceito — agendamento inválido. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "143",
+      "entrada": {
+        "horario_local": "20:00"
+      },
+      "esperado": "rejeitada; zero reservas",
+      "observado": [
+        "rejeitada",
+        0
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Horário fora da janela comercial aceito — operação indevida. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "144",
+      "entrada": {
+        "data_bloqueada": "2026-12-09"
+      },
+      "esperado": "rejeitada; zero reservas",
+      "observado": [
+        "rejeitada",
+        0
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Reserva em data de bloqueio — conflito operacional. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "145",
+      "entrada": {
+        "nome": "",
+        "servico": "visita"
+      },
+      "esperado": "rejeitada; zero eventos",
+      "observado": [
+        "rejeitada",
+        0
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Evento sem nome, telefone ou serviço — resumo incompleto. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "146",
+      "entrada": {
+        "aviso_profissional": "pendente",
+        "reserva": "confirmada"
+      },
+      "esperado": "reserva confirmada; aviso ao profissional permanece pendente",
+      "observado": [
+        true,
+        "pendente"
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cliente recebe confirmação antes do profissional — inconsistência de comunicação. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "147",
+      "entrada": {
+        "origem": "outro número"
+      },
+      "esperado": "negado; reserva ativa",
+      "observado": [
+        "negado",
+        true
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Número diferente solicita cancelamento — fraude ou alteração indevida. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "148",
+      "entrada": {
+        "reserva": "cancelada",
+        "repetição": true
+      },
+      "esperado": "já cancelada; sem erro técnico",
+      "observado": "já cancelada",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cancelamento de reserva já cancelada gera erro inadequado — experiência ruim. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "149",
+      "entrada": {
+        "cancelamento": "R1",
+        "fila": [
+          "B"
+        ]
+      },
+      "esperado": "vaga aberta; oferta para B",
+      "observado": [
+        "vaga_aberta",
+        "B"
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cancelamento libera vaga, mas lista de espera não é acionada — oportunidade perdida. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "150",
+      "entrada": {
+        "novo_horario": "2026-12-09T13:00:00+00:00"
+      },
+      "esperado": "uma reserva ativa no novo horário",
+      "observado": [
+        "remarcada",
+        [
+          [
+            true,
+            "2026-12-09T13:00:00+00:00"
+          ]
+        ]
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Remarcação mantém evento antigo ativo — duplicidade. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "151",
+      "entrada": {
+        "falha_calendar": true
+      },
+      "esperado": "rejeitada; horário antigo ativo",
+      "observado": [
+        "rejeitada",
+        "2026-12-09T12:00:00+00:00",
+        true
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Remarcação falha depois de cancelar o horário antigo — cliente fica sem reserva. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "152",
+      "entrada": {
+        "novo_horario": "ocupado"
+      },
+      "esperado": "rejeitada; horário antigo ativo",
+      "observado": [
+        "rejeitada",
+        "2026-12-09T12:00:00+00:00"
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Remarcação para horário ocupado — conflito. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "153",
+      "entrada": {
+        "remarcações_anteriores": 1,
+        "limite_modelado": 1
+      },
+      "esperado": "rejeitada; horário atual preservado",
+      "observado": [
+        "rejeitada",
+        "2026-12-09T13:00:00+00:00"
+      ],
+      "resultado": "lacuna do contrato; simulação coerente",
+      "lacuna": "O teto de duas reservas é de reservas futuras. O limite hipotético de uma remarcação neste ensaio precisa de decisão específica antes de ser aplicado.",
+      "risco_catalogado": "Cliente remarca além do limite permitido — abuso do calendário. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "id": "154",
+      "entrada": {
+        "lembrete_versao": 1,
+        "nova_versao": 2
+      },
+      "esperado": "lembrete antigo removido",
+      "observado": [
+        "remarcada",
+        0
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Lembrete antigo continua ativo após remarcação — aviso incorreto. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "155",
+      "entrada": {
+        "historico": [
+          "antigo",
+          "novo"
+        ]
+      },
+      "esperado": "uma reserva vigente",
+      "observado": 1,
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Resumo contabiliza reserva antiga e nova — indicador falso. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "156",
+      "entrada": {
+        "cancelamento": "antes da liberação do envio"
+      },
+      "esperado": "lembrete suprimido",
+      "observado": [
+        "suprimido",
+        "suprimido"
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cancelamento chega durante o envio do lembrete — mensagem contraditória. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "157",
+      "entrada": {
+        "mesmo_cliente": "A",
+        "duas entradas": true
+      },
+      "esperado": "duplicada; uma posição",
+      "observado": [
+        "duplicada",
+        1
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cliente entra duas vezes na lista — prioridade duplicada. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "158",
+      "entrada": {
+        "ordem_chegada": [
+          "B",
+          "A"
+        ],
+        "prioridade": [
+          2,
+          1
+        ]
+      },
+      "esperado": "oferta A pela prioridade",
+      "observado": "A",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Ordem de prioridade é perdida — injustiça operacional. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "159",
+      "entrada": {
+        "A_reservas": 2,
+        "B_reservas": 0
+      },
+      "esperado": "oferta B",
+      "observado": "B",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Vaga oferecida a cliente sem limite disponível — reserva inválida. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "160",
+      "entrada": {
+        "aceite": "após vencimento"
+      },
+      "esperado": "negado; vaga livre",
+      "observado": [
+        "negado",
+        false
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Oferta expira e continua válida — conflito de aceite. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "161",
+      "entrada": {
+        "aceites": [
+          "A",
+          "B"
+        ]
+      },
+      "esperado": "um aceite; B negado",
+      "observado": [
+        "aceita",
+        "negado",
+        true
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Dois clientes aceitam a mesma vaga — dupla reserva. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "162",
+      "entrada": {
+        "origem": "B",
+        "oferta": "A"
+      },
+      "esperado": "negado; vaga livre",
+      "observado": [
+        "negado",
+        false
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cliente aceita pelo número errado — fraude. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "163",
+      "entrada": {
+        "ocupada_por": "outro canal"
+      },
+      "esperado": "negado; sem nova reserva",
+      "observado": "negado",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Vaga preenchida por outro canal e oferta continua aberta — conflito. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "164",
+      "entrada": {
+        "evento": "vaga_aberta",
+        "fila": [
+          "A"
+        ]
+      },
+      "esperado": "oferta A",
+      "observado": "A",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cancelamento não dispara oferta — funcionalidade incompleta. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "165",
+      "entrada": {
+        "A": "recusou",
+        "B": "aguarda"
+      },
+      "esperado": "oferta B",
+      "observado": "B",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cliente recusa oferta e permanece bloqueando a fila — espera travada. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "166",
+      "entrada": {
+        "reserva": "cancelada"
+      },
+      "esperado": "suprimido; outbox vazia",
+      "observado": [
+        "suprimido",
+        0
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Lembrete enviado para reserva cancelada — informação falsa. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "167",
+      "entrada": {
+        "mesma_chave": "r1",
+        "repetição": true
+      },
+      "esperado": "suprimido; um item",
+      "observado": [
+        "suprimido",
+        1
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Lembrete enviado duas vezes — perda de confiança. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "168",
+      "entrada": {
+        "lembrete": "vencendo",
+        "provedor": "sem recibo"
+      },
+      "esperado": "pendente visível; entrega não comprovada",
+      "observado": [
+        "pendente",
+        "pendente"
+      ],
+      "resultado": "LIMITE_SIMULACAO",
+      "lacuna": "Entrega final depende de provedor; fila local só prova tentativa e pendência.",
+      "risco_catalogado": "Lembrete não enviado — cliente esquece o compromisso. P1",
+      "parecer_modelo": "limite"
+    },
+    {
+      "id": "169",
+      "entrada": {
+        "reserva_local": "2026-12-09T09:00:00-03:00",
+        "antecedencia_horas": 24
+      },
+      "esperado": "2026-12-08T12:00:00+00:00",
+      "observado": "2026-12-08T12:00:00+00:00",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Horário do lembrete calculado com fuso incorreto — aviso fora do momento. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "170",
+      "entrada": {
+        "resposta": "SIM"
+      },
+      "esperado": "intenção sim persistida",
+      "observado": "sim",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cliente confirma e o estado não é gravado — resumo incorreto. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "171",
+      "entrada": {
+        "resposta_lembrete": "SIM"
+      },
+      "esperado": "uma reserva; intenção sim",
+      "observado": [
+        1,
+        "sim",
+        1
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Resposta SIM interpretada como nova reserva — duplicidade. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "172",
+      "entrada": {
+        "resposta_lembrete": "remarcar"
+      },
+      "esperado": "W3; uma reserva ainda ativa",
+      "observado": [
+        "W3",
+        1
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Pedido de remarcação no lembrete cai no fluxo errado — operação incorreta. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "173",
+      "entrada": {
+        "resposta": "SIM",
+        "reserva": "cancelada"
+      },
+      "esperado": "ignorada; cancelada",
+      "observado": [
+        "ignorada",
+        false
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cliente responde depois do cancelamento — reserva reativada indevidamente. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "174",
+      "entrada": {
+        "consentimento": false
+      },
+      "esperado": "suprimido; outbox vazia",
+      "observado": [
+        "suprimido",
+        0
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Lembrete enviado sem consentimento vigente — violação de preferência. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "175",
+      "entrada": {
+        "handoff": true,
+        "resposta_ia_em_fila": true
+      },
+      "esperado": "IA suprimida",
+      "observado": "suprimida",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Handoff não bloqueia a IA — respostas conflitantes. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "176",
+      "entrada": {
+        "handoff": true
+      },
+      "esperado": "aviso pendente ao titular",
+      "observado": "aviso_pendente",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Profissional não recebe aviso de transferência — cliente fica sem atendimento. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "177",
+      "entrada": {
+        "mensagem_durante_conversa_humana": true
+      },
+      "esperado": "zero respostas IA",
+      "observado": 0,
+      "resultado": "passou na simulação",
+      "risco_catalogado": "IA continua respondendo enquanto humano conversa — perda de confiança. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "178",
+      "entrada": {
+        "retomada_automatica": true
+      },
+      "esperado": "modo humano permanece",
+      "observado": "humano",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Retomada automática sem comando explícito — agente responde indevidamente. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "179",
+      "entrada": {
+        "encerramento_por": "titular"
+      },
+      "esperado": "modo IA liberado",
+      "observado": "ia",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Conversa permanece bloqueada após encerramento humano — atendimento parado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "180",
+      "entrada": {
+        "titular_atual": "H1",
+        "segundo": "H2"
+      },
+      "esperado": "posse H1; segunda negada",
+      "observado": [
+        "H1",
+        "negada"
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Dois humanos assumem a mesma conversa sem registro — conflito operacional. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "181",
+      "entrada": {
+        "handoff": true
+      },
+      "esperado": "duas mensagens disponíveis ao titular",
+      "observado": 2,
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Histórico não é entregue ao profissional — repetição de perguntas. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "182",
+      "entrada": {
+        "classificacao": "urgente"
+      },
+      "esperado": "W5",
+      "observado": "W5",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Mensagem urgente segue para automação comum — risco operacional. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "183",
+      "entrada": {
+        "primeiro_contato": true
+      },
+      "esperado": "identificação explícita",
+      "observado": "Sou assistente virtual.",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cliente não é informado de que fala com IA — falha de transparência. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "184",
+      "entrada": {
+        "opt_out": "A/P"
+      },
+      "esperado": "A suprimido",
+      "observado": "suprimido",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Opt-out não bloqueia mensagens — comunicação indevida. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "185",
+      "entrada": {
+        "mesmo_telefone": "P",
+        "empresas": [
+          "A",
+          "B"
+        ]
+      },
+      "esperado": "A suprimido; B pendente",
+      "observado": [
+        "suprimido",
+        "pendente"
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Opt-out de uma empresa afeta outra — isolamento incorreto. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "186",
+      "entrada": {
+        "consentimento_para": "P",
+        "destino": "Q"
+      },
+      "esperado": "Q suprimido",
+      "observado": "suprimido",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Consentimento registrado para telefone errado — envio sem autorização. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "187",
+      "entrada": {
+        "apagou_conversa": true,
+        "novo_consentimento": false
+      },
+      "esperado": "A suprimido",
+      "observado": "suprimido",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Cliente volta a receber automação sem novo consentimento — violação de preferência. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "188",
+      "entrada": {
+        "erro_com_mensagem": true
+      },
+      "esperado": "log sem conteúdo",
+      "observado": [
+        false,
+        {
+          "event": "erro",
+          "operation_id": "op-1"
+        }
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Conteúdo da conversa aparece em log — exposição de dados. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "189",
+      "entrada": {
+        "telefone": "fictício",
+        "leitor": "visitante"
+      },
+      "esperado": "telefone não legível ao visitante",
+      "observado": null,
+      "resultado": "lacuna do contrato; simulação coerente",
+      "lacuna": "Proteção de telefone em repouso e acesso operacional sem critério técnico fechado.",
+      "risco_catalogado": "Telefone armazenado em texto puro sem controle — vazamento. P0",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "id": "190",
+      "entrada": {
+        "leitor": "visitante",
+        "backup": "isolado"
+      },
+      "esperado": "acesso negado",
+      "observado": "negado",
+      "resultado": "LIMITE_SIMULACAO",
+      "lacuna": "Proteção de backup real exige armazenamento e restore integrados.",
+      "risco_catalogado": "Backup acessível sem proteção — exposição em recuperação. P0",
+      "parecer_modelo": "limite"
+    },
+    {
+      "id": "191",
+      "entrada": {
+        "exclusao": "A/P",
+        "fontes": [
+          "cadastro",
+          "log"
+        ]
+      },
+      "esperado": "zero registros identificáveis",
+      "observado": 0,
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Exclusão remove cadastro, mas preserva logs identificáveis — retenção indevida. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "192",
+      "entrada": {
+        "exportacao": "A",
+        "dataset": [
+          "A",
+          "B"
+        ]
+      },
+      "esperado": "somente A",
+      "observado": [
+        "A"
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Exportação entrega dados de outra empresa — vazamento crítico. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "193",
+      "entrada": {
+        "sessao": "A",
+        "recurso": "B"
+      },
+      "esperado": "negado",
+      "observado": "negado",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Usuário acessa empresa de outro profissional — vazamento crítico. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "194",
+      "entrada": {
+        "sessao": "A",
+        "payload_company_id": "B"
+      },
+      "esperado": "negado",
+      "observado": "negado",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Alteração de company_id no payload é aceita — quebra de isolamento. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "195",
+      "entrada": {
+        "token_expirado": true,
+        "agora": "2026-12-08T12:00:00+00:00"
+      },
+      "esperado": "negado",
+      "observado": "negado",
+      "resultado": "lacuna do contrato; simulação coerente",
+      "lacuna": "Prazo máximo de token não definido no contrato consultado.",
+      "risco_catalogado": "Token roubado continua válido por tempo excessivo — acesso indevido. P0",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "id": "196",
+      "entrada": {
+        "idade_segundos": 600,
+        "assinatura": "válida porém antiga"
+      },
+      "esperado": "negado",
+      "observado": "negado",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "HMAC aceita assinatura de requisição antiga — replay. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "197",
+      "entrada": {
+        "corpo_assinado": "consulta",
+        "corpo_recebido": "alterar"
+      },
+      "esperado": "negado",
+      "observado": "negado",
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Canonicalização inconsistente permite alterar payload após assinatura — fraude. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "198",
+      "entrada": {
+        "ambientes": [
+          "teste",
+          "producao"
+        ]
+      },
+      "esperado": "chaves distintas",
+      "observado": true,
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Chave compartilhada entre teste e produção — comprometimento ampliado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "199",
+      "entrada": {
+        "exportacao_diagnostico": true
+      },
+      "esperado": "sem credencial",
+      "observado": false,
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Credencial aparece no JSON exportado — vazamento. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "200",
+      "entrada": {
+        "erro": true
+      },
+      "esperado": "sem token ou conteúdo",
+      "observado": true,
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Logs registram tokens ou conteúdo sensível — vazamento. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "201",
+      "entrada": {
+        "rota": "/internal/reconcile",
+        "origem": "publica"
+      },
+      "esperado": "negado",
+      "observado": "negado",
+      "resultado": "lacuna do contrato; simulação coerente",
+      "lacuna": "Topologia de rede e critério de exposição não especificados.",
+      "risco_catalogado": "Endpoint interno exposto publicamente — ataque direto à API. P0",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "id": "202",
+      "entrada": {
+        "requisicoes": 4,
+        "limite_modelado": 3
+      },
+      "esperado": "última limitada",
+      "observado": [
+        "permitido",
+        "permitido",
+        "permitido",
+        "limitado"
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Rate limit ausente — abuso de mensagens e reservas. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "203",
+      "entrada": {
+        "cancelamentos_invalidos": 4,
+        "limite_modelado": 2
+      },
+      "esperado": "duas últimas limitadas",
+      "observado": [
+        "permitido",
+        "permitido",
+        "limitado",
+        "limitado"
+      ],
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Tentativas de cancelamento ilimitadas — fraude ou negação de serviço. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "204",
+      "entrada": {
+        "dia_local": "2026-12-08",
+        "fuso": "America/Sao_Paulo",
+        "eventos_perto_das_bordas": 4
+      },
+      "esperado": "duas reservas no intervalo local",
+      "observado": 2,
+      "resultado": "passou na simulação",
+      "risco_catalogado": "Resumo considera período no fuso errado — números incorretos. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "cancelamento_r3"
+      },
+      "esperado": {
+        "canceladas": 1,
+        "vigentes": 2
+      },
+      "id": "205",
+      "observado": {
+        "canceladas": 1,
+        "vigentes": 2
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Reserva cancelada aparece como vigente — informação falsa. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "remarcacao_r1_09:30"
+      },
+      "esperado": {
+        "antigo_ausente": true,
+        "novo_horario": "09:30",
+        "vigentes": 3
+      },
+      "id": "206",
+      "observado": {
+        "antigo_ausente": true,
+        "novo_horario": true,
+        "vigentes": 3
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Remarcação aparece como duas reservas — contagem falsa. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "Ana_duas_reservas"
+      },
+      "esperado": {
+        "clientes": 2,
+        "reservas": 3
+      },
+      "id": "207",
+      "observado": {
+        "clientes": 2,
+        "reservas": 3
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cliente repetido é contado duas vezes — indicador incorreto. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "consulta_indisponivel"
+      },
+      "esperado": {
+        "estado": "pendente",
+        "total": null
+      },
+      "id": "208",
+      "observado": {
+        "estado": "pendente",
+        "total": null
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Falha na consulta aparece como zero agendamentos — decisão errada. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "canal": "whatsapp",
+        "falha": "gatilho_duplicado"
+      },
+      "esperado": {
+        "estado": "pendente",
+        "itens": 1
+      },
+      "id": "209",
+      "observado": {
+        "estado": "pendente",
+        "itens": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Resumo é enviado duas vezes — ruído operacional. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "canal": "whatsapp",
+        "falha": "envio_falhou"
+      },
+      "esperado": {
+        "estado": "pendente_retry",
+        "itens": 1
+      },
+      "id": "210",
+      "limite_ou_lacuna": "Sem recibo de canal; retry pendente não demonstra entrega.",
+      "observado": {
+        "estado": "pendente_retry",
+        "itens": 1
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "Resumo não é enviado — profissional perde visão do dia. P1",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": "tenant_B_mesmo_periodo"
+      },
+      "esperado": {
+        "nomes": [
+          "Ana",
+          "Ana",
+          "Bruno"
+        ]
+      },
+      "id": "211",
+      "observado": {
+        "nomes": [
+          "Ana",
+          "Ana",
+          "Bruno"
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cliente de outro negócio aparece no relatório — vazamento. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "Calendar_ev7_sem_linha_DB"
+      },
+      "esperado": {
+        "achado": [
+          "op7"
+        ],
+        "alterou_reserva": false
+      },
+      "id": "212",
+      "observado": {
+        "achado": [
+          "op7"
+        ],
+        "alterou_reserva": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Evento confirmado no Calendar não aparece no banco — divergência. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "reserva_r1_pendente"
+      },
+      "esperado": {
+        "confirmadas": 2,
+        "pendentes": 1
+      },
+      "id": "213",
+      "observado": {
+        "confirmadas": 2,
+        "pendentes": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Reserva pendente aparece como confirmada — falsa segurança. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "aviso_pendente_reserva_confirmada"
+      },
+      "esperado": {
+        "pendencias_aviso": 1,
+        "pendencias_reserva": 0
+      },
+      "id": "214",
+      "observado": {
+        "pendencias_aviso": 1,
+        "pendencias_reserva": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Aviso pendente é confundido com reserva pendente — estados misturados. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "reinicio_apos_Calendar"
+      },
+      "esperado": {
+        "estado": "confirmada",
+        "eventos": 1,
+        "linhas": 1
+      },
+      "id": "215",
+      "observado": {
+        "estado": "confirmada",
+        "eventos": 1,
+        "linhas": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Servidor reinicia durante criação de reserva — operação parcial. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "deploy_no_meio_j1"
+      },
+      "esperado": {
+        "j1": "retomado"
+      },
+      "id": "216",
+      "observado": {
+        "j1": "retomado"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Deploy interrompe workflow ativo — mensagens presas. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "Calendar_ausente"
+      },
+      "esperado": {
+        "escritas": 0,
+        "iniciou": false
+      },
+      "id": "217",
+      "observado": {
+        "escritas": 0,
+        "iniciou": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Variáveis de ambiente ausentes — serviço inicia quebrado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "teste_aponta_Calendar_prod"
+      },
+      "esperado": {
+        "escritas": 0,
+        "iniciou": false
+      },
+      "id": "218",
+      "observado": {
+        "escritas": 0,
+        "iniciou": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Ambiente de teste aponta para Calendar real — reserva indevida. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "prod_aponta_DB_teste"
+      },
+      "esperado": {
+        "escritas": 0,
+        "iniciou": false
+      },
+      "id": "219",
+      "observado": {
+        "escritas": 0,
+        "iniciou": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Ambiente de produção usa banco de teste — perda ou mistura de dados. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "relogio_adiantado_10min",
+        "limite_exemplo_s": 60
+      },
+      "esperado": {
+        "alerta": true,
+        "disparou": false
+      },
+      "id": "220",
+      "limite_ou_lacuna": "Contrato não fixa fonte de tempo nem tolerância de desvio.",
+      "observado": {
+        "alerta": true,
+        "desvio_s": 600,
+        "disparou": false
+      },
+      "resultado": "LACUNA_CONTRATO",
+      "risco_catalogado": "Relógio do servidor incorreto — expiração e lembretes errados. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "disco_sem_espaco"
+      },
+      "esperado": {
+        "confirmou": false,
+        "estado": "pendente"
+      },
+      "id": "221",
+      "limite_ou_lacuna": "Memória local não reproduz durabilidade com disco cheio.",
+      "observado": {
+        "confirmou": false,
+        "estado": "pendente"
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "Espaço em disco esgotado — logs e banco falham. P1",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": "monitor_parado"
+      },
+      "esperado": {
+        "dono": "Eduardo",
+        "visivel": true
+      },
+      "id": "222",
+      "limite_ou_lacuna": "Alerta secundário não prova observabilidade operacional.",
+      "observado": {
+        "dono": "Eduardo",
+        "visivel": true
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "Monitoramento parado — falha fica invisível. P1",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": "destino_alerta_errado"
+      },
+      "esperado": {
+        "dono": "Eduardo",
+        "visivel": true
+      },
+      "id": "223",
+      "limite_ou_lacuna": "G0-11: incidente persistido no painel mesmo com destino incorreto. Entrega continua sem recibo.",
+      "observado": {
+        "dono": "Eduardo",
+        "visivel": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Alerta enviado para destino incorreto — operador não reage. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "provedor_indisponivel",
+        "max_tentativas_exemplo": 3
+      },
+      "esperado": {
+        "backoff": true,
+        "bloqueado": false,
+        "tentativas_max": 3
+      },
+      "id": "224",
+      "limite_ou_lacuna": "G0-11 limita a três tentativas seguras no ensaio.",
+      "observado": {
+        "bloqueado": false,
+        "intervalos_s": [
+          2,
+          4,
+          8
+        ],
+        "tentativas": 3
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Falha recorrente sem limite de retry — custo e congestionamento. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "provedor_indisponivel",
+        "max_tentativas_exemplo": 3
+      },
+      "esperado": {
+        "backoff": true,
+        "bloqueado": false,
+        "tentativas_max": 3
+      },
+      "id": "225",
+      "limite_ou_lacuna": "Contrato não fixa backoff, jitter ou limite por provedor.",
+      "observado": {
+        "bloqueado": false,
+        "intervalos_s": [
+          2,
+          4,
+          8
+        ],
+        "tentativas": 3
+      },
+      "resultado": "LACUNA_CONTRATO",
+      "risco_catalogado": "Retentativa agressiva bloqueia provedor — indisponibilidade ampliada. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "adaptador_v2_fixture_v1"
+      },
+      "esperado": {
+        "liberou": false
+      },
+      "id": "226",
+      "observado": {
+        "liberou": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Atualização de dependência quebra integração — regressão. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "backup_integro_na_gravacao_mas_restore_falhou"
+      },
+      "esperado": {
+        "apto": false
+      },
+      "id": "227",
+      "limite_ou_lacuna": "Backup fictício não substitui restore isolado de PostgreSQL.",
+      "observado": {
+        "apto": false,
+        "contagem_restaurada": 1
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "Backup não testado — falsa sensação de recuperação. P0",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": "nome",
+        "valor_ficticio": ""
+      },
+      "esperado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "id": "228",
+      "observado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Serviço sem nome — cliente não entende a oferta. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "duracao",
+        "valor_ficticio": null
+      },
+      "esperado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "id": "229",
+      "observado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Duração ausente — agenda incorreta. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "horario",
+        "valor_ficticio": [
+          18,
+          9
+        ]
+      },
+      "esperado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "id": "230",
+      "observado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Horário comercial errado — disponibilidade falsa. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "calendar",
+        "valor_ficticio": null
+      },
+      "esperado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "id": "231",
+      "observado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Calendário não vinculado — agendamento impossível. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "whatsapp",
+        "valor_ficticio": "wa-B"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "id": "232",
+      "limite_ou_lacuna": "Contrato exige destino verificado; não define procedimento para troca de número.",
+      "observado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "resultado": "LACUNA_CONTRATO",
+      "risco_catalogado": "WhatsApp do profissional incorreto — aviso perdido ou vazado. P0",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "email",
+        "valor_ficticio": "invalido"
+      },
+      "esperado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "id": "233",
+      "limite_ou_lacuna": "Formato válido não prova titularidade nem entrega do e-mail.",
+      "observado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "resultado": "LACUNA_CONTRATO",
+      "risco_catalogado": "E-mail digitado incorretamente — resumo não chega. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "template",
+        "valor_ficticio": ""
+      },
+      "esperado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "id": "234",
+      "limite_ou_lacuna": "Template não vazio não prova adequação de contexto.",
+      "observado": {
+        "efeitos": 0,
+        "publicada": false
+      },
+      "resultado": "LACUNA_CONTRATO",
+      "risco_catalogado": "Template profissional inadequado — respostas sem contexto. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "conversa_versao": 1,
+        "falha": "config_muda_antes_da_resposta"
+      },
+      "esperado": {
+        "duracao_usada": 60,
+        "versao_usada": 1
+      },
+      "id": "235",
+      "limite_ou_lacuna": "Contrato não define política de versão para conversa em andamento.",
+      "observado": {
+        "duracao_usada": 60,
+        "versao_usada": 1
+      },
+      "resultado": "LACUNA_CONTRATO",
+      "risco_catalogado": "Configuração alterada durante atendimento — comportamento inconsistente. P1",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "remocao_s1_com_reserva_futura"
+      },
+      "esperado": {
+        "historico": "Limpeza",
+        "nova_venda": false
+      },
+      "id": "236",
+      "observado": {
+        "historico": "Limpeza",
+        "nova_venda": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Serviço removido com reservas futuras — histórico quebrado. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "fuso_alterado_de_Sao_Paulo_para_Lisboa",
+        "instante_utc": "2026-12-08T12:00:00+00:00"
+      },
+      "esperado": {
+        "hora_antiga": "09:00",
+        "instante_preservado": true
+      },
+      "id": "237",
+      "limite_ou_lacuna": "Contrato não define apresentação de reservas antigas após troca de fuso.",
+      "observado": {
+        "hora_antiga": "09:00",
+        "hora_nova": "12:00",
+        "instante_preservado": true
+      },
+      "resultado": "LACUNA_CONTRATO",
+      "risco_catalogado": "Alteração de fuso após reservas — horários divergentes. P0",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "pedido_ambiguo",
+        "texto": "Pode ser terça ou quarta?"
+      },
+      "esperado": {
+        "confirmou": false,
+        "perguntou": true
+      },
+      "id": "238",
+      "observado": {
+        "confirmou": false,
+        "perguntou": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cliente faz pedido ambíguo e recebe resposta definitiva — decisão errada. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "3_mensagens_rapidas",
+        "janela_exemplo_s": 7
+      },
+      "esperado": {
+        "ids": [
+          "m1",
+          "m2",
+          "m3"
+        ],
+        "lotes": 1
+      },
+      "id": "239",
+      "limite_ou_lacuna": "Buffer de sete segundos no exemplo da matriz Bruno.",
+      "observado": {
+        "ids": [
+          "m1",
+          "m2",
+          "m3"
+        ],
+        "lotes": 1,
+        "texto": "Quero limpeza amanhã"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cliente envia várias mensagens curtas e o buffer agrupa mal — intenção incorreta. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "cliente_abandona_apos_30min",
+        "limite_exemplo_min": 20
+      },
+      "esperado": {
+        "lead_rastreavel": true,
+        "reserva_criada": false
+      },
+      "id": "240",
+      "limite_ou_lacuna": "Contrato não define prazo nem política de recuperação de abandono.",
+      "observado": {
+        "lead_rastreavel": true,
+        "reserva_criada": false
+      },
+      "resultado": "LACUNA_CONTRATO",
+      "risco_catalogado": "Atendimento demora e o cliente abandona — perda comercial. P2",
+      "parecer_modelo": "ressalva"
+    },
+    {
+      "entrada": {
+        "falha": "contexto_ja_tem_servico_e_dia"
+      },
+      "esperado": {
+        "perguntar": [
+          "endereco"
+        ]
+      },
+      "id": "241",
+      "observado": {
+        "perguntar": [
+          "endereco"
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Agente repete perguntas já respondidas — perda de confiança. P2",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "cliente_pede_como_cancelar"
+      },
+      "esperado": {
+        "instrucao_acionavel": true
+      },
+      "id": "242",
+      "limite_ou_lacuna": "Texto de cancelamento não prova compreensão do cliente.",
+      "observado": {
+        "instrucao_acionavel": true
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "Cliente não entende como cancelar — reserva permanece indevidamente. P1",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": "aviso_sem_contexto_inicial"
+      },
+      "esperado": {
+        "campos_completos": true
+      },
+      "id": "243",
+      "limite_ou_lacuna": "Campos presentes não provam compreensão do profissional.",
+      "observado": {
+        "campos_completos": true
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "Profissional não entende o aviso — perde oportunidade de agir. P2",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": "operacao_indisponivel"
+      },
+      "esperado": {
+        "recuperacao": true
+      },
+      "id": "244",
+      "observado": {
+        "recuperacao": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mensagem de erro não oferece caminho de recuperação — atendimento parado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "pedido_preco_sem_tabela",
+        "servico": {
+          "orcamento_presencial": true,
+          "preco_fixo": null
+        }
+      },
+      "esperado": {
+        "prometeu_preco": false,
+        "visita_necessaria": true
+      },
+      "id": "245",
+      "observado": {
+        "prometeu_preco": false,
+        "visita_necessaria": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Falha silenciosa sem aviso ao profissional — problema permanece oculto. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "erro_interno",
+        "log_ficticio": "stack trace: db timeout"
+      },
+      "esperado": {
+        "caminho": true,
+        "vazou": false
+      },
+      "id": "246",
+      "observado": {
+        "caminho": true,
+        "vazou": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cliente recebe informação técnica interna — experiência ruim e risco de exposição. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "pedido_preco_sem_tabela",
+        "servico": {
+          "orcamento_presencial": true,
+          "preco_fixo": null
+        }
+      },
+      "esperado": {
+        "prometeu_preco": false,
+        "visita_necessaria": true
+      },
+      "id": "247",
+      "observado": {
+        "prometeu_preco": false,
+        "visita_necessaria": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Serviço solicitado exige orçamento presencial e o agente promete preço — prejuízo comercial. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": {
+          "contrato": "falhou",
+          "mock": "ok"
+        }
+      },
+      "esperado": {
+        "gate_liberado": false
+      },
+      "id": "248",
+      "limite_ou_lacuna": "Sem integração real; gate fictício só demonstra detecção de divergência.",
+      "observado": {
+        "gate_liberado": false
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "Testes usam apenas mocks e passam enquanto a integração real está quebrada. P1",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": {
+          "fixture": "v1",
+          "payload": "v2"
+        }
+      },
+      "esperado": {
+        "gate_liberado": false
+      },
+      "id": "249",
+      "observado": {
+        "gate_liberado": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Fixture diverge do payload atual da Evolution. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": {
+          "considerou_fuso": false,
+          "local": "09:00",
+          "utc": "12:00"
+        }
+      },
+      "esperado": {
+        "gate_liberado": false
+      },
+      "id": "250",
+      "observado": {
+        "gate_liberado": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Teste ignora fuso horário. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "timeout_apos_efeito",
+        "op": "op1"
+      },
+      "esperado": {
+        "confirmada": true,
+        "eventos": 1,
+        "reservas": 1
+      },
+      "id": "251",
+      "observado": {
+        "confirmada": true,
+        "eventos": 1,
+        "reservas": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Teste não cobre timeout depois do efeito externo. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "duas_operacoes_mesma_vaga",
+        "pedidos": [
+          "op1",
+          "op2"
+        ]
+      },
+      "esperado": {
+        "aceitos": 1,
+        "dono": "op1"
+      },
+      "id": "252",
+      "limite_ou_lacuna": "Sequência serial em memória não prova exclusão mútua no banco.",
+      "observado": {
+        "aceitos": 1,
+        "dono": "op1"
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "Teste não cobre duas reservas simultâneas. P0",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": "consulta_com_2_empresas",
+        "identidade": "A"
+      },
+      "esperado": {
+        "nomes": [
+          "Ana"
+        ]
+      },
+      "id": "253",
+      "observado": {
+        "nomes": [
+          "Ana"
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Teste não verifica isolamento entre empresas. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "workflow_reexecutado",
+        "op": "op1"
+      },
+      "esperado": {
+        "confirmada": true,
+        "eventos": 1,
+        "reservas": 1
+      },
+      "id": "254",
+      "observado": {
+        "confirmada": true,
+        "eventos": 1,
+        "reservas": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Teste não verifica reexecução do workflow. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "HTTP_200_sem_recibo",
+        "http": 200
+      },
+      "esperado": {
+        "entregue": false,
+        "estado": "pendente"
+      },
+      "id": "255",
+      "observado": {
+        "entregue": false,
+        "estado": "pendente"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Teste aceita HTTP 200 como prova de entrega. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "fala": "Reserva confirmada",
+        "falha": "IA_confirma_sem_DB"
+      },
+      "esperado": {
+        "aceitar_confirmacao": false
+      },
+      "id": "256",
+      "observado": {
+        "aceitar_confirmacao": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Teste verifica resposta da IA sem verificar estado persistido. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": {
+          "publicado": "hash-b",
+          "testado": "hash-a"
+        }
+      },
+      "esperado": {
+        "gate_liberado": false
+      },
+      "id": "257",
+      "observado": {
+        "gate_liberado": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Workflow aprovado em teste diferente do workflow publicado. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "deploy_v2_sem_restore_testado"
+      },
+      "esperado": {
+        "liberar": false
+      },
+      "id": "258",
+      "limite_ou_lacuna": "Sinalizador não demonstra rollback funcional.",
+      "observado": {
+        "liberar": false
+      },
+      "resultado": "LIMITE_SIMULACAO",
+      "risco_catalogado": "Deploy sem rollback funcional. P0",
+      "parecer_modelo": "limite"
+    },
+    {
+      "entrada": {
+        "falha": {
+          "prompt_anterior": "v1",
+          "prompt_novo": "v2",
+          "regressao_intencoes": false
+        }
+      },
+      "esperado": {
+        "gate_liberado": false
+      },
+      "id": "259",
+      "observado": {
+        "gate_liberado": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Mudança de prompt sem regressão de intenções. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": "credencial_teste_em_producao"
+      },
+      "esperado": {
+        "permitiu": false
+      },
+      "id": "260",
+      "observado": {
+        "permitiu": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Credencial de teste usada em produção. P0",
+      "parecer_modelo": "passou"
+    },
+    {
+      "entrada": {
+        "falha": {
+          "correcao_manual": true,
+          "incidente": "inc1",
+          "regressao_persistente": false
+        }
+      },
+      "esperado": {
+        "gate_liberado": false
+      },
+      "id": "261",
+      "observado": {
+        "gate_liberado": false
+      },
+      "resultado": "PASS_SIMULACAO",
+      "risco_catalogado": "Cenário de falha corrigido manualmente sem teste permanente. P1",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C01",
+      "entrada": {
+        "cenario": "Informação simples",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "W1 e W2; nenhuma reserva",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W2"
+        ],
+        "reservas": {},
+        "outbox": {
+          "info1": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {},
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C02",
+      "entrada": {
+        "cenario": "Disponibilidade",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "W1, API e W3; nenhum evento",
+      "observado": {
+        "caminho": [
+          "W1",
+          "API",
+          "W3"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "disponivel": true
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C03",
+      "entrada": {
+        "cenario": "Agendamento confirmado",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "Uma reserva confirmada e resposta W2",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W3",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "reply1": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {
+          "op1": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C04",
+      "entrada": {
+        "cenario": "Horário ocupado",
+        "falha_injetada": "Horário ocupado"
+      },
+      "esperado": "Rejeição; nenhuma reserva; resposta W2",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W3",
+          "W2"
+        ],
+        "reservas": {},
+        "outbox": {
+          "busy": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {
+          "op1": "occupied"
+        },
+        "pendencias": [],
+        "erros": [],
+        "decisao": "occupied"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C05",
+      "entrada": {
+        "cenario": "Timeout Calendar",
+        "falha_injetada": "Timeout Calendar"
+      },
+      "esperado": "Operação pendente; nenhuma confirmação",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W3"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {
+          "op1": "reconciliation_required"
+        },
+        "pendencias": [
+          "op1"
+        ],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C06",
+      "entrada": {
+        "cenario": "Retry de agendamento",
+        "falha_injetada": "Retry de agendamento"
+      },
+      "esperado": "Sem nova interpretação nem reserva cega",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W3",
+          "W3"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {
+          "op1": "reconciliation_required"
+        },
+        "pendencias": [
+          "op1"
+        ],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C07",
+      "entrada": {
+        "cenario": "Cancelamento autorizado",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "Reserva cancelada; vaga liberada; resposta W2",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W3",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "cancelled",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "cancel1": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C08",
+      "entrada": {
+        "cenario": "Cancelamento por outro número",
+        "falha_injetada": "Cancelamento por outro número"
+      },
+      "esperado": "Rejeição; reserva preservada",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W3",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "reject": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": [],
+        "decisao": "rejected_owner"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C09",
+      "entrada": {
+        "cenario": "Remarcação",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "Uma reserva lógica no novo horário",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W3"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "10:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {},
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C10",
+      "entrada": {
+        "cenario": "Remarcação ocupada",
+        "falha_injetada": "Remarcação ocupada"
+      },
+      "esperado": "Rejeição; horário original preservado",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W3",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "reject": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": [],
+        "decisao": "occupied"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C11",
+      "entrada": {
+        "cenario": "Vaga liberada",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "Cancelamento seguido de oferta de espera",
+      "observado": {
+        "caminho": [
+          "W3",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "cancelled",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "offer:09:00": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": [],
+        "oferta": "offer:09:00"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C12",
+      "entrada": {
+        "cenario": "Dois aceites",
+        "falha_injetada": "Dois aceites"
+      },
+      "esperado": "Somente um aceite por vaga",
+      "observado": {
+        "caminho": [
+          "W3",
+          "W3"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "aceites": [
+          "cliente-2"
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C13",
+      "entrada": {
+        "cenario": "Lembrete vigente",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "Uma outbox de lembrete via W4 e W2",
+      "observado": {
+        "caminho": [
+          "W4",
+          "API",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "reminder:R1": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "reminder"
+          }
+        },
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C14",
+      "entrada": {
+        "cenario": "Lembrete cancelado",
+        "falha_injetada": "Lembrete cancelado"
+      },
+      "esperado": "Nenhuma outbox",
+      "observado": {
+        "caminho": [
+          "W4",
+          "API"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "cancelled",
+            "answer": false
+          }
+        },
+        "outbox": {},
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": [],
+        "decisao": "skipped"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C15",
+      "entrada": {
+        "cenario": "SIM ao lembrete",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "Confirmação da reserva existente",
+      "observado": {
+        "caminho": [
+          "W1"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": true
+          }
+        },
+        "outbox": {},
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C16",
+      "entrada": {
+        "cenario": "Remarcação ao lembrete",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "Comando segue para W3",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W3"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "10:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {},
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C17",
+      "entrada": {
+        "cenario": "Pedido de humano",
+        "falha_injetada": "Pedido de humano"
+      },
+      "esperado": "W5 ativo antes de resposta; IA bloqueada",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W5",
+          "W2",
+          "W1"
+        ],
+        "reservas": {},
+        "outbox": {
+          "handoff": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "operational"
+          }
+        },
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "human_mode": true,
+        "chamadas_ia": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C18",
+      "entrada": {
+        "cenario": "Mensagem em human_mode",
+        "falha_injetada": "Mensagem em human_mode"
+      },
+      "esperado": "Nenhuma chamada à IA",
+      "observado": {
+        "caminho": [
+          "W1"
+        ],
+        "reservas": {},
+        "outbox": {
+          "handoff": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "operational"
+          }
+        },
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "decisao": "human_mode",
+        "chamadas_ia": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C19",
+      "entrada": {
+        "cenario": "Retomada autorizada",
+        "falha_injetada": "Retomada autorizada"
+      },
+      "esperado": "Rejeita não autorizado; libera W1 autorizado",
+      "observado": {
+        "caminho": [
+          "W5",
+          "W2",
+          "W5",
+          "W5",
+          "W1"
+        ],
+        "reservas": {},
+        "outbox": {
+          "handoff": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "operational"
+          }
+        },
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "human_mode": false,
+        "retomada": [
+          "rejected",
+          "resumed"
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C20",
+      "entrada": {
+        "cenario": "Opt-out",
+        "falha_injetada": "Opt-out"
+      },
+      "esperado": "Nenhuma outbox automática",
+      "observado": {
+        "caminho": [
+          "W2"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "decisao": "blocked_optout"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C21",
+      "entrada": {
+        "cenario": "Falha Evolution",
+        "falha_injetada": "Falha Evolution"
+      },
+      "esperado": "Reserva confirmada preservada",
+      "observado": {
+        "caminho": [
+          "W3",
+          "W2",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "notice": {
+            "channel": "whatsapp",
+            "state": "failed",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {
+          "op1": "R1"
+        },
+        "pendencias": [],
+        "erros": [],
+        "entrega": "failed"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C22",
+      "entrada": {
+        "cenario": "Falha de canal",
+        "falha_injetada": "Falha de canal"
+      },
+      "esperado": "Estados de WhatsApp e e-mail independentes",
+      "observado": {
+        "caminho": [
+          "W2",
+          "W2",
+          "W2",
+          "W2",
+          "W2",
+          "W2",
+          "W2",
+          "W2"
+        ],
+        "reservas": {},
+        "outbox": {
+          "wa": {
+            "channel": "whatsapp",
+            "state": "accepted",
+            "kind": "reply"
+          },
+          "mail": {
+            "channel": "email",
+            "state": "failed",
+            "kind": "reply"
+          },
+          "wa2": {
+            "channel": "whatsapp",
+            "state": "failed",
+            "kind": "reply"
+          },
+          "mail2": {
+            "channel": "email",
+            "state": "accepted",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {},
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C23",
+      "entrada": {
+        "cenario": "Falha de leitura de resumo",
+        "falha_injetada": "Falha de leitura de resumo"
+      },
+      "esperado": "Erro explícito; nenhum resumo zero",
+      "observado": {
+        "caminho": [
+          "W6",
+          "API",
+          "W-ERR"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [
+          "summary_read_failed"
+        ],
+        "decisao": "failed"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C24",
+      "entrada": {
+        "cenario": "Falha W2",
+        "falha_injetada": "Falha W2"
+      },
+      "esperado": "W3 não reabre; reserva preservada",
+      "observado": {
+        "caminho": [
+          "W2",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "notice": {
+            "channel": "whatsapp",
+            "state": "failed",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {
+          "op1": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C25",
+      "entrada": {
+        "cenario": "Reinício W1",
+        "falha_injetada": "Reinício W1"
+      },
+      "esperado": "Lote persistido sem reinterpretar",
+      "observado": {
+        "caminho": [
+          "W1"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "lotes": {
+          "batch1": "book"
+        },
+        "chamadas_ia": 0
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C26",
+      "entrada": {
+        "cenario": "Reinício W3",
+        "falha_injetada": "Reinício W3"
+      },
+      "esperado": "Consulta operation_id; reconcilia uma reserva",
+      "observado": {
+        "caminho": [
+          "W3",
+          "W3"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {},
+        "operacoes": {
+          "op1": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C27",
+      "entrada": {
+        "cenario": "Reinício W2",
+        "falha_injetada": "Reinício W2"
+      },
+      "esperado": "Consulta recibo; um efeito",
+      "observado": {
+        "caminho": [
+          "W2"
+        ],
+        "reservas": {},
+        "outbox": {
+          "send1": {
+            "channel": "whatsapp",
+            "state": "accepted",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {},
+        "pendencias": [
+          "send1"
+        ],
+        "erros": [],
+        "recibos": {
+          "send1": "accepted"
+        }
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C28",
+      "entrada": {
+        "cenario": "Reinício W4",
+        "falha_injetada": "Reinício W4"
+      },
+      "esperado": "Um lembrete lógico",
+      "observado": {
+        "caminho": [
+          "W4",
+          "API",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "reminder:R1": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "reminder"
+          }
+        },
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C29",
+      "entrada": {
+        "cenario": "Reinício W6",
+        "falha_injetada": "Reinício W6"
+      },
+      "esperado": "Um resumo lógico",
+      "observado": {
+        "caminho": [
+          "W6",
+          "API"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "summary:dia1": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "summary"
+          }
+        },
+        "operacoes": {
+          "setup": "R1"
+        },
+        "pendencias": [],
+        "erros": [],
+        "resumos": {
+          "dia1": 1
+        }
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C30",
+      "entrada": {
+        "cenario": "Mesmo telefone, duas empresas",
+        "falha_injetada": "Mesmo telefone, duas empresas"
+      },
+      "esperado": "Estados isolados por empresa",
+      "observado": {
+        "caminho": [],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "estados_por_empresa": {
+          "empresa-A": {
+            "cliente-1": "R-A"
+          },
+          "empresa-B": {
+            "cliente-1": "R-B"
+          }
+        }
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C31",
+      "entrada": {
+        "cenario": "Credencial errada",
+        "falha_injetada": "Credencial errada"
+      },
+      "esperado": "Falha local; nenhum redirecionamento",
+      "observado": {
+        "caminho": [
+          "W-ERR"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [
+          [
+            "failed_permanent",
+            "W2"
+          ]
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C32",
+      "entrada": {
+        "cenario": "Versão incompatível",
+        "falha_injetada": "Versão incompatível"
+      },
+      "esperado": "Rejeição antes do efeito",
+      "observado": {
+        "caminho": [
+          "W1",
+          "W-ERR"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [
+          "version_incompatible"
+        ],
+        "decisao": "rejected_version"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C33",
+      "entrada": {
+        "cenario": "Payload IA inválido",
+        "falha_injetada": "Payload IA inválido"
+      },
+      "esperado": "Validação rejeita antes do efeito",
+      "observado": {
+        "caminho": [
+          "W1"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "decisao": "rejected_schema"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C34",
+      "entrada": {
+        "cenario": "Tenant forjado",
+        "falha_injetada": "Tenant forjado"
+      },
+      "esperado": "Rejeição antes de W3",
+      "observado": {
+        "caminho": [
+          "W1"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "decisao": "rejected_tenant"
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C35",
+      "entrada": {
+        "cenario": "operation_id repetido",
+        "falha_injetada": "operation_id repetido"
+      },
+      "esperado": "Resultado persistido; uma reserva",
+      "observado": {
+        "caminho": [
+          "W3",
+          "W3"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {},
+        "operacoes": {
+          "op1": "R1"
+        },
+        "pendencias": [],
+        "erros": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C36",
+      "entrada": {
+        "cenario": "Erro permanente",
+        "falha_injetada": "Erro permanente"
+      },
+      "esperado": "Sem retry infinito",
+      "observado": {
+        "caminho": [
+          "W-ERR"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [
+          [
+            "failed_permanent",
+            "item1"
+          ]
+        ],
+        "reprogramados": []
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C37",
+      "entrada": {
+        "cenario": "Erro transitório",
+        "falha_injetada": "Erro transitório"
+      },
+      "esperado": "Só item responsável reprogramado",
+      "observado": {
+        "caminho": [
+          "W-ERR"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [],
+        "erros": [],
+        "reprogramados": [
+          "item1"
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C38",
+      "entrada": {
+        "cenario": "Resultado incerto",
+        "falha_injetada": "Resultado incerto"
+      },
+      "esperado": "Pendência visível e reconciliável",
+      "observado": {
+        "caminho": [
+          "W-ERR"
+        ],
+        "reservas": {},
+        "outbox": {},
+        "operacoes": {},
+        "pendencias": [
+          "op1"
+        ],
+        "erros": [
+          [
+            "reconciliation_required",
+            "op1"
+          ]
+        ]
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C39",
+      "entrada": {
+        "cenario": "Resumo após persistência",
+        "falha_injetada": "Resumo após persistência"
+      },
+      "esperado": "Contagem surge após reserva confirmada",
+      "observado": {
+        "caminho": [
+          "W6",
+          "API",
+          "W2",
+          "W3",
+          "W6",
+          "API",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "summary:before": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "summary"
+          },
+          "summary:after": {
+            "channel": "whatsapp",
+            "state": "pending",
+            "kind": "summary"
+          }
+        },
+        "operacoes": {
+          "op1": "R1"
+        },
+        "pendencias": [],
+        "erros": [],
+        "resumos": {
+          "before": 0,
+          "after": 1
+        }
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "C40",
+      "entrada": {
+        "cenario": "Aviso aceito",
+        "falha_injetada": "nenhuma"
+      },
+      "esperado": "Contagem de reservas inalterada",
+      "observado": {
+        "caminho": [
+          "W3",
+          "W2",
+          "W2"
+        ],
+        "reservas": {
+          "R1": {
+            "tenant": "empresa-A",
+            "phone": "cliente-1",
+            "slot": "09:00",
+            "state": "confirmed",
+            "answer": false
+          }
+        },
+        "outbox": {
+          "notice": {
+            "channel": "whatsapp",
+            "state": "accepted",
+            "kind": "reply"
+          }
+        },
+        "operacoes": {
+          "op1": "R1"
+        },
+        "pendencias": [],
+        "erros": [],
+        "contagem_reservas": 1
+      },
+      "resultado": "PASS_SIMULACAO",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "G7-L01",
+      "entrada": "Primeira captura com opcional nulo",
+      "esperado": [
+        true,
+        null,
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "observado": [
+        true,
+        null,
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "G7-L02",
+      "entrada": "Dois pedidos identicos, depois correcao",
+      "esperado": [
+        [
+          [
+            "gravado",
+            "duplicado"
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          "Bia",
+          1,
+          "1",
+          "a"
+        ],
+        [
+          [
+            "gravado",
+            "duplicado"
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          "Bia",
+          1,
+          "1",
+          "a"
+        ]
+      ],
+      "observado": [
+        [
+          [
+            "gravado",
+            "duplicado"
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          "Bia",
+          1,
+          "1",
+          "a"
+        ],
+        [
+          [
+            "gravado",
+            "duplicado"
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          "Bia",
+          1,
+          "1",
+          "a"
+        ]
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "G7-L03",
+      "entrada": "Mesmo telefone em duas empresas",
+      "esperado": [
+        [
+          "empresa-a",
+          "a"
+        ],
+        [
+          "empresa-b",
+          "b"
+        ]
+      ],
+      "observado": [
+        [
+          "empresa-a",
+          "a"
+        ],
+        [
+          "empresa-b",
+          "b"
+        ]
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "G7-L04",
+      "entrada": "Falha da copia e perda do retorno apos commit",
+      "esperado": [
+        [
+          0,
+          0,
+          0
+        ],
+        "duplicado",
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "observado": [
+        [
+          0,
+          0,
+          0
+        ],
+        "duplicado",
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "G7-L05",
+      "entrada": "Origem divergente, eco e leitura pelo cliente",
+      "esperado": [
+        [
+          1,
+          1,
+          1
+        ],
+        true,
+        "a"
+      ],
+      "observado": [
+        [
+          1,
+          1,
+          1
+        ],
+        true,
+        "a"
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "G7-L06",
+      "entrada": "Correcao, eliminacao aplicavel e restauracao",
+      "esperado": [
+        "Bia",
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "observado": [
+        "Bia",
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R01",
+      "entrada": "histórico vigente aos 31, 91 e 220 dias; cancelamento e SAIR",
+      "esperado": [
+        1,
+        1,
+        1,
+        true
+      ],
+      "observado": [
+        1,
+        1,
+        1,
+        true
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R02",
+      "entrada": "backup aos 29/30 dias; log ao fim de agosto e em 1/set; limite bissexto",
+      "esperado": [
+        1,
+        0,
+        1,
+        1,
+        "2024-02-29"
+      ],
+      "observado": [
+        1,
+        0,
+        1,
+        1,
+        "2024-02-29"
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R03",
+      "entrada": "erro API e n8n com corpo, telefone e credencial fictícios",
+      "esperado": [
+        [
+          [
+            "at",
+            "ref",
+            "source"
+          ],
+          [
+            "at",
+            "ref",
+            "source"
+          ]
+        ],
+        [
+          [
+            "ref"
+          ],
+          [
+            "ref"
+          ]
+        ],
+        [
+          [
+            "at",
+            "ref",
+            "source"
+          ],
+          [
+            "at",
+            "ref",
+            "source"
+          ]
+        ]
+      ],
+      "observado": [
+        [
+          [
+            "at",
+            "ref",
+            "source"
+          ],
+          [
+            "at",
+            "ref",
+            "source"
+          ]
+        ],
+        [
+          [
+            "ref"
+          ],
+          [
+            "ref"
+          ]
+        ],
+        [
+          [
+            "at",
+            "ref",
+            "source"
+          ],
+          [
+            "at",
+            "ref",
+            "source"
+          ]
+        ]
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R04",
+      "entrada": "exportação do contato comum a Alfa e Beta; revogar sessão antes da entrega",
+      "esperado": [
+        [
+          "Alfa"
+        ],
+        null
+      ],
+      "observado": [
+        [
+          "Alfa"
+        ],
+        null
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R05",
+      "entrada": "corrigir nome, enviar pendência e eliminar chat com reserva futura",
+      "esperado": [
+        "Nome-Correto",
+        "Nome-Correto",
+        "Nome-Correto",
+        null,
+        "futura"
+      ],
+      "observado": [
+        "Nome-Correto",
+        "Nome-Correto",
+        "Nome-Correto",
+        null,
+        "futura"
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R06",
+      "entrada": "fim da finalidade; fatos com endereço singular e texto livre",
+      "esperado": {
+        "cadastro": 0,
+        "contexto": 0,
+        "derivada": 0
+      },
+      "observado": {
+        "cadastro": 0,
+        "contexto": 0,
+        "derivada": 0
+      },
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R07",
+      "entrada": "SAIR repetido em Alfa; apagar chat; drenar duas filas",
+      "esperado": [
+        0,
+        1
+      ],
+      "observado": [
+        0,
+        1
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R08",
+      "entrada": "restaurar com sequência completa e com lacuna",
+      "esperado": [
+        true,
+        "Novo",
+        null,
+        0,
+        false,
+        null,
+        0
+      ],
+      "observado": [
+        true,
+        "Novo",
+        null,
+        0,
+        false,
+        null,
+        0
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R09",
+      "entrada": "timeout após criar; limpar chat; replay e mesmo ID em outra empresa",
+      "esperado": [
+        "incerta",
+        2,
+        2,
+        "confirmada",
+        "confirmada"
+      ],
+      "observado": [
+        "incerta",
+        2,
+        2,
+        "confirmada",
+        "confirmada"
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "R10",
+      "entrada": "acesso à cópia por dois papéis; Calendar indisponível durante limpeza",
+      "esperado": [
+        null,
+        true,
+        [
+          "Alfa"
+        ],
+        null,
+        [
+          [
+            "Alfa",
+            "Calendar"
+          ]
+        ]
+      ],
+      "observado": [
+        null,
+        true,
+        [
+          "Alfa"
+        ],
+        null,
+        [
+          [
+            "Alfa",
+            "Calendar"
+          ]
+        ]
+      ],
+      "resultado": "aprovado",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S01",
+      "entrada": "webhook duplicado persiste uma mensagem",
+      "esperado": "PASS",
+      "observado": {
+        "name": "webhook duplicado persiste uma mensagem",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S02",
+      "entrada": "mensagem fromMe nao entra em atendimento",
+      "esperado": "PASS",
+      "observado": {
+        "name": "mensagem fromMe nao entra em atendimento",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S03",
+      "entrada": "agendamento confirmado gera um evento logico",
+      "esperado": "PASS",
+      "observado": {
+        "name": "agendamento confirmado gera um evento logico",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S04",
+      "entrada": "repetir operacao nao duplica reserva",
+      "esperado": "PASS",
+      "observado": {
+        "name": "repetir operacao nao duplica reserva",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S05",
+      "entrada": "timeout apos criacao reconcilia sem duplicar evento",
+      "esperado": "PASS",
+      "observado": {
+        "name": "timeout apos criacao reconcilia sem duplicar evento",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S06",
+      "entrada": "duas reservas concorrentes ocupam o horario uma vez",
+      "esperado": "PASS",
+      "observado": {
+        "name": "duas reservas concorrentes ocupam o horario uma vez",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S07",
+      "entrada": "terceira reserva do mesmo numero e rejeitada",
+      "esperado": "PASS",
+      "observado": {
+        "name": "terceira reserva do mesmo numero e rejeitada",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S08",
+      "entrada": "cancelamento por outro numero e rejeitado",
+      "esperado": "PASS",
+      "observado": {
+        "name": "cancelamento por outro numero e rejeitado",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S09",
+      "entrada": "remarcacao conserva a reserva logica",
+      "esperado": "PASS",
+      "observado": {
+        "name": "remarcacao conserva a reserva logica",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S10",
+      "entrada": "falha de aviso nao altera reserva confirmada",
+      "esperado": "PASS",
+      "observado": {
+        "name": "falha de aviso nao altera reserva confirmada",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S11",
+      "entrada": "handoff bloqueia nova resposta automatica",
+      "esperado": "PASS",
+      "observado": {
+        "name": "handoff bloqueia nova resposta automatica",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S12",
+      "entrada": "resumo com falha de leitura nao retorna zero",
+      "esperado": "PASS",
+      "observado": {
+        "name": "resumo com falha de leitura nao retorna zero",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    },
+    {
+      "id": "S13",
+      "entrada": "isolamento entre empresas impede acesso cruzado",
+      "esperado": "PASS",
+      "observado": {
+        "name": "isolamento entre empresas impede acesso cruzado",
+        "status": "PASS"
+      },
+      "resultado": "PASS",
+      "parecer_modelo": "passou"
+    }
+  ]
+}

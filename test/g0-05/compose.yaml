@@ -1,0 +1,48 @@
+name: nexus-g0-05
+services:
+  n8n:
+    image: n8nio/n8n:2.49.9
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_KEY:?}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+    volumes:
+      - n8n:/home/node/.n8n
+      - ./receptor.json:/tmp/receptor.json:ro
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: evolution
+      POSTGRES_DB: evolution
+      POSTGRES_PASSWORD: ${PG_PASS:?}
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "evolution"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  evolution:
+    image: evoapicloud/evolution-api:v2.3.8
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_URL: http://evolution:8080
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://evolution:${PG_PASS:?}@postgres:5432/evolution
+      AUTHENTICATION_API_KEY: ${EVOLUTION_KEY:?}
+      AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES: "false"
+      CACHE_REDIS_ENABLED: "false"
+      CACHE_LOCAL_ENABLED: "true"
+      TELEMETRY_ENABLED: "false"
+      LOG_LEVEL: ERROR
+      LOG_BAILEYS: silent
+    volumes:
+      - sessions:/evolution/instances
+volumes:
+  n8n:
+  pg:
+  sessions:

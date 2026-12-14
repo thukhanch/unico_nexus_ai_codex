@@ -1,0 +1,66 @@
+{
+  "id": "NexusG005Receiver",
+  "name": "NEXUS G0-05 - receptor de ensaio",
+  "nodes": [
+    {
+      "name": "Entrada de ensaio",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9258b5b6-2804-4eda-a1d1-6099ab855d75",
+      "webhookId": "165bf2eb-0388-4f35-b083-fe183fc97e4c",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nexus-g0-05",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NexusG005HeaderAuth",
+          "name": "NEXUS G0-05"
+        }
+      }
+    },
+    {
+      "name": "Recibo de transporte",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        0
+      ],
+      "id": "151ecfa8-8bf4-4c12-a2d3-e3f05d64b234",
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { recebido: true, message_id: $json.body.data?.key?.id ?? null } }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Entrada de ensaio": {
+      "main": [
+        [
+          {
+            "node": "Recibo de transporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

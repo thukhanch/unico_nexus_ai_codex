@@ -1,0 +1,66 @@
+{
+  "simulation": "NEXUS IA Matriz Universal",
+  "executedAt": "2026-12-08T15:00:00.000Z",
+  "environment": "Node.js in-memory deterministic simulation",
+  "scope": "workflow orchestration, domain ownership and provider failure behavior",
+  "realIntegrations": false,
+  "totals": {
+    "tests": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "tests": [
+    {
+      "name": "webhook duplicado persiste uma mensagem",
+      "status": "PASS"
+    },
+    {
+      "name": "mensagem fromMe nao entra em atendimento",
+      "status": "PASS"
+    },
+    {
+      "name": "agendamento confirmado gera um evento logico",
+      "status": "PASS"
+    },
+    {
+      "name": "repetir operacao nao duplica reserva",
+      "status": "PASS"
+    },
+    {
+      "name": "timeout apos criacao reconcilia sem duplicar evento",
+      "status": "PASS"
+    },
+    {
+      "name": "duas reservas concorrentes ocupam o horario uma vez",
+      "status": "PASS"
+    },
+    {
+      "name": "terceira reserva do mesmo numero e rejeitada",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelamento por outro numero e rejeitado",
+      "status": "PASS"
+    },
+    {
+      "name": "remarcacao conserva a reserva logica",
+      "status": "PASS"
+    },
+    {
+      "name": "falha de aviso nao altera reserva confirmada",
+      "status": "PASS"
+    },
+    {
+      "name": "handoff bloqueia nova resposta automatica",
+      "status": "PASS"
+    },
+    {
+      "name": "resumo com falha de leitura nao retorna zero",
+      "status": "PASS"
+    },
+    {
+      "name": "isolamento entre empresas impede acesso cruzado",
+      "status": "PASS"
+    }
+  ]
+}

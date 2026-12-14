@@ -1,0 +1,826 @@
+{
+  "name": "NEXUS IA - Matriz Bruno - referência inativa",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1072,
+        624
+      ],
+      "id": "433cc334-9ef8-4a08-be92-09b1415cf1dc",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Recebe o texto de entrada\nconst texto = $input.first().json.output;\n\n// Divide o texto apenas pela sequência de barra invertida dupla (\\\\)\nconst itens = texto.split(/\\\\/);\n\n// Retorna cada item como um objeto separado, filtrando itens vazios\nreturn itens\n  .filter(item => item.trim() !== \"\")\n  .map(item => ({ item }));"
+      },
+      "id": "1143c5f1-53cb-40bc-b7fc-ee8e89c1e12d",
+      "name": "SEPARA MENSAGENS2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1696,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "f6466f34-d8b9-45de-a54a-b6c13766a9f2",
+      "name": "Loop Over Items1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2016,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 7
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -144,
+        384
+      ],
+      "id": "2bfa2895-5695-4ddb-8d43-b9c19e600bfb",
+      "name": "PAUSA DE 7 SEGUNDOS",
+      "webhookId": "95ef0af4-3c8d-4954-9a3b-cb9eb06b87ac"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "id": "71af8e03-b858-4beb-8d71-a45f9f323a97",
+      "name": "DELAY 1 SEGUNDO",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2448,
+        640
+      ],
+      "webhookId": "a0fce3f3-721e-4731-a018-445ccecddeec"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        80,
+        384
+      ],
+      "id": "cd19d782-8275-43a5-ac40-c494026ad90f",
+      "name": "BUSCA MENSAGENS DO USUÁRIO",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "concatenate",
+              "field": "content"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        304,
+        384
+      ],
+      "id": "e7848c60-a27a-4f54-b365-4da2bb209b32",
+      "name": "AGRUPA MENSAGENS"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        512,
+        384
+      ],
+      "id": "43e7d1d2-895b-42ea-aa4a-c1ae0ad1f339",
+      "name": "DELETA MENSAGENS",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Recebe mensagem').item.json.body.data.messageType }}",
+                    "rightValue": "conversation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9187681f-1216-4786-9c22-8861c428b577"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "texto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f21fa68b-70b2-494a-b914-4b15aa5bae3f",
+                    "leftValue": "={{ $('Recebe mensagem').item.json.body.data.messageType }}",
+                    "rightValue": "audioMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dd71e80b-1078-46d5-b367-958e5790a113",
+                    "leftValue": "={{ $('Recebe mensagem').item.json.body.data.messageType }}\n",
+                    "rightValue": "imageMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Imagem"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -720,
+        624
+      ],
+      "id": "ab9de397-ba0f-4466-bab6-2153ae7495c4",
+      "name": "Verifica tipo de arquivo"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "",
+        "remoteJid": "",
+        "messageText": "={{ $json.item }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2256,
+        640
+      ],
+      "id": "81dc0611-592c-493b-8af5-885a0815e9c1",
+      "name": "Envia mensagem para o WhatsApp",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5356af18-19e2-43c7-a230-a250eae425cf",
+              "name": "text",
+              "value": "={{ $('AGRUPA MENSAGENS').item.json.concatenated_content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        704,
+        384
+      ],
+      "id": "dcc8ffa7-eb13-4772-b1d4-e8fbaf78c004",
+      "name": "output mensagem"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -352,
+        384
+      ],
+      "id": "db9f8e9d-8028-4cd6-865d-1b0b9a5dfcaa",
+      "name": "REGISTRA MENSAGEM2",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Consulta SQL de referência",
+        "height": 400,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2032,
+        592
+      ],
+      "typeVersion": 1,
+      "id": "031d233d-7f5f-40e5-a9b0-d282bc4cb168",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Entrada do webhook",
+        "height": 208,
+        "width": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1616,
+        784
+      ],
+      "typeVersion": 1,
+      "id": "af7c081d-23fd-4714-a66f-fa8b554d9c46",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Recepção de mensagens",
+        "height": 176,
+        "width": 352,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1616,
+        592
+      ],
+      "typeVersion": 1,
+      "id": "31097590-9ef2-4e77-a424-c2d2375730b1",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Campos recebidos",
+        "height": 416,
+        "width": 288
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1200,
+        416
+      ],
+      "typeVersion": 1,
+      "id": "9aa96a76-0e2f-4438-9b59-b77ba220ae34",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bb5f3999-fed4-44e1-972f-1397a3c6fee6",
+              "name": "nome",
+              "value": "={{ $json.body.data.pushName }}",
+              "type": "string"
+            },
+            {
+              "id": "65cf5864-7b1f-457f-8007-0a2bc0380a3c",
+              "name": "telefone",
+              "value": "={{ $json.body.data.key.remoteJid }}",
+              "type": "string"
+            },
+            {
+              "id": "be20cf5a-21c3-47e1-8344-fd78b9d04bff",
+              "name": "tipo",
+              "value": "={{ $json.body.data.messageType }}\n",
+              "type": "string"
+            },
+            {
+              "id": "cf2af045-3ffa-4d58-8a2d-c5cb8f85f849",
+              "name": "mensagem",
+              "value": "={{ $json.body.data.message.conversation }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1168,
+        640
+      ],
+      "id": "2d2b968d-8fe0-4dc8-bb5f-39e44d74086b",
+      "name": "Coleta"
+    },
+    {
+      "parameters": {
+        "content": "## Roteamento por tipo",
+        "height": 336,
+        "width": 288,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -816,
+        512
+      ],
+      "typeVersion": 1,
+      "id": "fbde4cd2-e1f6-4822-9881-4a0c22e3f437",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "## Somente texto conectado",
+        "height": 432,
+        "width": 288
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -816,
+        864
+      ],
+      "typeVersion": 1,
+      "id": "72279c19-4109-48b5-a665-d06173d2050e",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": "## Registro de mensagem",
+        "height": 240,
+        "width": 1264,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -400,
+        320
+      ],
+      "typeVersion": 1,
+      "id": "04e32d6a-f73c-4287-b0a3-1db2471c12a2",
+      "name": "Sticky Note13"
+    },
+    {
+      "parameters": {
+        "content": "## Decisão do agente",
+        "height": 192,
+        "width": 256,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1248,
+        592
+      ],
+      "typeVersion": 1,
+      "id": "e34c945c-8450-4391-8743-1fe934de0f51",
+      "name": "Sticky Note18"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('AGRUPA MENSAGENS').item.json.concatenated_content }}",
+        "options": {
+          "systemMessage": "Referência inativa para revisão da estrutura."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        1264,
+        640
+      ],
+      "id": "322aa623-98fe-4422-a339-9f843d4a36c9",
+      "name": "AGENTE DE I.A.",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Modelo de linguagem",
+        "height": 192,
+        "width": 256,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1088,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "c0f79b83-b209-45af-9685-b2a85d06cb85",
+      "name": "Sticky Note19"
+    },
+    {
+      "parameters": {
+        "content": "## Conexão com o modelo",
+        "height": 224,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1088,
+        1120
+      ],
+      "typeVersion": 1,
+      "id": "484015e0-99f3-4c65-a3aa-e5887656f808",
+      "name": "Sticky Note20"
+    },
+    {
+      "parameters": {
+        "content": "## Memória da conversa",
+        "height": 192,
+        "width": 256,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1360,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "d54bf15d-2891-4b4b-a957-f7d1194da08f",
+      "name": "Sticky Note21"
+    },
+    {
+      "parameters": {
+        "content": "## Identidade da sessão",
+        "height": 224,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1360,
+        1120
+      ],
+      "typeVersion": 1,
+      "id": "25c69b2c-225c-48f7-8e57-367c2ac7e4cd",
+      "name": "Sticky Note22"
+    },
+    {
+      "parameters": {
+        "content": "## Envio em partes",
+        "height": 256,
+        "width": 688,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1920,
+        576
+      ],
+      "typeVersion": 1,
+      "id": "32965b6a-b800-4654-a71c-bbf2b931762a",
+      "name": "Sticky Note30",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Coleta').item.json.telefone }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1440,
+        976
+      ],
+      "id": "49e1237f-c868-4695-b2e3-de5043333368",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        976
+      ],
+      "id": "27463951-1ce9-4378-8b56-3f2217d4a516",
+      "name": "Google Gemini Chat Model",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Busca das mensagens",
+        "height": 272,
+        "width": 464
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "82e38a61-d8b6-4dff-a2b5-a2fef1571e6e",
+      "name": "Sticky Note15"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "referencia-87d3cf8f-94dd-4835-827d-68004fdcabb1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1504,
+        640
+      ],
+      "id": "e04e7ccc-3a81-4c21-a10b-5a848653bea1",
+      "name": "Recebe mensagem",
+      "webhookId": "0342e640-e905-4e96-9e42-9d4574d44c68",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -1952,
+        336
+      ],
+      "id": "f30b35e4-5fff-4f38-a95d-dc229ca98120",
+      "name": "Execute a SQL query",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Estrutura do banco",
+        "height": 304,
+        "width": 400,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2032,
+        208
+      ],
+      "typeVersion": 1,
+      "id": "6cfd2641-9dbe-4a47-bf21-5c4cc4eae9e5",
+      "name": "Sticky Note"
+    }
+  ],
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "AGENTE DE I.A.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Envia mensagem para o WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SEPARA MENSAGENS2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PAUSA DE 7 SEGUNDOS": {
+      "main": [
+        [
+          {
+            "node": "BUSCA MENSAGENS DO USUÁRIO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DELAY 1 SEGUNDO": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BUSCA MENSAGENS DO USUÁRIO": {
+      "main": [
+        [
+          {
+            "node": "AGRUPA MENSAGENS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AGRUPA MENSAGENS": {
+      "main": [
+        [
+          {
+            "node": "DELETA MENSAGENS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DELETA MENSAGENS": {
+      "main": [
+        [
+          {
+            "node": "output mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica tipo de arquivo": {
+      "main": [
+        [
+          {
+            "node": "REGISTRA MENSAGEM2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envia mensagem para o WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "DELAY 1 SEGUNDO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "REGISTRA MENSAGEM2": {
+      "main": [
+        [
+          {
+            "node": "PAUSA DE 7 SEGUNDOS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coleta": {
+      "main": [
+        [
+          {
+            "node": "Verifica tipo de arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AGENTE DE I.A.": {
+      "main": [
+        [
+          {
+            "node": "SEPARA MENSAGENS2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AGENTE DE I.A.",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AGENTE DE I.A.",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "output mensagem": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recebe mensagem": {
+      "main": [
+        [
+          {
+            "node": "Coleta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -eu
+cd -- "$(dirname -- "$0")/.."
+if [[ $# != 2 ]]; then
+  echo 'Uso: scripts/ambiente local|integracao|staging|producao preparar|verificar|iniciar|parar|estado' >&2
+  exit 2
+fi
+ambiente=$1
+diretorio="$HOME/.local/share/nexus-ia"
+arquivo="$diretorio/$ambiente.env"
+case "$ambiente" in
+  local) projeto=nexus-matriz-teste; arquivo="$diretorio/g1.env"; api=4310; editor=5679 ;;
+  integracao) projeto=nexus-matriz-integracao; api=4311; editor=5680 ;;
+  staging) projeto=nexus-matriz-staging; api=4312; editor=5681 ;;
+  producao) projeto=nexus-matriz-producao; api=4313; editor=5682 ;;
+  *) echo 'Ambiente desconhecido' >&2; exit 2 ;;
+esac
+socket=${DOCKER_HOST:-unix:///var/run/docker.sock}
+case "$socket" in
+  unix:///*) ;;
+  *) echo 'O ambiente requer um socket Docker local' >&2; exit 1 ;;
+esac
+docker_local=(env -i PATH="$PATH" HOME="$HOME" docker --host "$socket")
+case "$2" in
+  preparar)
+    if [[ -e "$arquivo" || -L "$arquivo" ]]; then
+      echo 'O arquivo do ambiente ja existe' >&2
+      exit 1
+    fi
+    volumes=$("${docker_local[@]}" volume ls --format '{{.Name}}')
+    while IFS= read -r volume; do
+      if [[ "$volume" == "${projeto}_pg" || "$volume" == "${projeto}_n8n" ]]; then
+        echo 'Volume existente. Recupere o arquivo de chaves original.' >&2
+        exit 1
+      fi
+    done <<< "$volumes"
+    umask 077
+    mkdir -p -- "$diretorio"
+    temporario=$(mktemp "$diretorio/.preparar.XXXXXXXX")
+    trap 'rm -f -- "$temporario"' EXIT
+    while IFS='=' read -r chave resto; do
+      case "$chave" in
+        NEXUS_ENVELOPE_SECRET_*)
+          prefixo="NEXUS_ENVELOPE_SECRET__$(printf '%s' "$ambiente" | tr '[:lower:]' '[:upper:]')__N8N__"
+          if [[ "$chave" == "${prefixo}PRIMARY" || "$chave" == "${prefixo}SECONDARY" ]]; then
+            valor=$(openssl rand -base64 32 | tr -d '\n')
+          else
+            valor=
+          fi
+          ;;
+        *) valor=$(openssl rand -hex 32) ;;
+      esac
+      printf '%s=%s\n' "$chave" "$valor"
+    done < .env.example > "$temporario"
+    ln -T -- "$temporario" "$arquivo"
+    exit ;;
+  verificar) set -- config --quiet ;;
+  iniciar) set -- up -d --build --wait ;;
+  parar) set -- stop ;;
+  estado) set -- ps ;;
+  *) echo 'Acao desconhecida' >&2; exit 2 ;;
+esac
+if [[ ! -f "$arquivo" || -L "$arquivo" || ! -O "$arquivo" || $(stat -c %a -- "$arquivo") != 600 ]]; then
+  echo 'Arquivo privado do ambiente ausente ou com permissoes incorretas (0600)' >&2
+  exit 1
+fi
+exec env -i PATH="$PATH" HOME="$HOME" \
+  MATRIZ_AMBIENTE="$ambiente" MATRIZ_PROJETO="$projeto" MATRIZ_PORTA_API="$api" MATRIZ_PORTA_EDITOR="$editor" \
+  docker --host "$socket" compose --project-name "$projeto" --file compose.yaml --env-file "$arquivo" "$@"

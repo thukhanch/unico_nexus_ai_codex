@@ -1,0 +1,21 @@
+name: Verificar fundação
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: python3 checks/g3-ambientes.py
+      - run: python3 simulacao/aceite-logico/executar.py
+      - name: Instalar PostgreSQL 16 para os clusters descartáveis
+        run: sudo apt-get update -qq && sudo apt-get install -y postgresql-16 postgresql-contrib
+      - run: PATH="/usr/lib/postgresql/16/bin:$PATH" npm run test:g2
+      - run: PATH="/usr/lib/postgresql/16/bin:$PATH" npm run test:g3
