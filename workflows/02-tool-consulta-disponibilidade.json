@@ -1,0 +1,389 @@
+{
+  "updatedAt": "2026-05-20T00:36:14.623Z",
+  "createdAt": "2026-05-13T02:20:44.653Z",
+  "id": "o84WkqYpckLnzrKo",
+  "name": "Tool — Consulta Disponibilidade",
+  "description": "",
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-tool",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Parse input do toolWorkflow v2\nconst input = $('When Executed by Another Workflow').first().json;\nlet date = input.date;\nlet tenant_id = input.tenant_id;\n\nif (!date && input.query) {\n  try {\n    const parsed = JSON.parse(input.query);\n    date = parsed.date || parsed.data || input.query;\n    tenant_id = parsed.tenant_id || tenant_id;\n  } catch(e) {\n    date = input.query;\n  }\n}\n\nif (date && date.includes('/')) {\n  const parts = date.split('/');\n  if (parts.length === 3) {\n    date = parts[2] + '-' + parts[1].padStart(2,'0') + '-' + parts[0].padStart(2,'0');\n  }\n}\n\nreturn [{\n  json: {\n    date: date,\n    tenant_id: tenant_id || '00000000-0000-0000-0000-000000000001'\n  }\n}];"
+      },
+      "id": "node-parse-input",
+      "name": "Parse Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT calendar_id, working_hours, slot_duration_min, doctor_name, timezone FROM tenants WHERE id = '{{ $('Parse Input').first().json.tenant_id }}' LIMIT 1;",
+        "options": {}
+      },
+      "id": "node-get-tenant",
+      "name": "Get Tenant Config",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "PWa7v9UzI25jRF25",
+          "name": "Neon PostgreSQL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.googleapis.com/calendar/v3/calendars/{{ encodeURIComponent($('Get Tenant Config').first().json.calendar_id || 'primary') }}/events",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleCalendarOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeMin",
+              "value": "={{ $('Parse Input').first().json.date }}T00:00:00{{ (() => { const tz = $('Get Tenant Config').first().json.timezone || 'America/Sao_Paulo'; try { const d = new Date($('Parse Input').first().json.date + 'T12:00:00Z'); const fmt = (t) => new Intl.DateTimeFormat('en-US', { timeZone: t, hour:'numeric', minute:'numeric', hour12:false }).formatToParts(d); const utcH = parseInt(fmt('UTC').find(p=>p.type==='hour').value); const locH = parseInt(fmt(tz).find(p=>p.type==='hour').value); let diff = locH - utcH; if(diff>12) diff-=24; if(diff<-12) diff+=24; return (diff>=0?'+':'-') + String(Math.abs(diff)).padStart(2,'0') + ':00'; } catch(e) { const tz2 = \\$('Get Tenant Config').first().json.timezone || 'America/Sao_Paulo'; try { const d2 = new Date(\\$('Parse Input').first().json.date + 'T12:00:00Z'); const fmt2 = (t) => new Intl.DateTimeFormat('en-US', { timeZone: t, hour:'numeric', minute:'numeric', hour12:false }).formatToParts(d2); const uH = parseInt(fmt2('UTC').find(p=>p.type==='hour').value); const lH = parseInt(fmt2(tz2).find(p=>p.type==='hour').value); let df = lH - uH; if(df>12) df-=24; if(df<-12) df+=24; return (df>=0?'+':'-') + String(Math.abs(df)).padStart(2,'0') + ':00'; } catch(e2) { return '-03:00'; } } })()}}"
+            },
+            {
+              "name": "timeMax",
+              "value": "={{ $('Parse Input').first().json.date }}T23:59:59{{ (() => { const tz = $('Get Tenant Config').first().json.timezone || 'America/Sao_Paulo'; try { const d = new Date($('Parse Input').first().json.date + 'T12:00:00Z'); const fmt = (t) => new Intl.DateTimeFormat('en-US', { timeZone: t, hour:'numeric', minute:'numeric', hour12:false }).formatToParts(d); const utcH = parseInt(fmt('UTC').find(p=>p.type==='hour').value); const locH = parseInt(fmt(tz).find(p=>p.type==='hour').value); let diff = locH - utcH; if(diff>12) diff-=24; if(diff<-12) diff+=24; return (diff>=0?'+':'-') + String(Math.abs(diff)).padStart(2,'0') + ':00'; } catch(e) { const tz2 = \\$('Get Tenant Config').first().json.timezone || 'America/Sao_Paulo'; try { const d2 = new Date(\\$('Parse Input').first().json.date + 'T12:00:00Z'); const fmt2 = (t) => new Intl.DateTimeFormat('en-US', { timeZone: t, hour:'numeric', minute:'numeric', hour12:false }).formatToParts(d2); const uH = parseInt(fmt2('UTC').find(p=>p.type==='hour').value); const lH = parseInt(fmt2(tz2).find(p=>p.type==='hour').value); let df = lH - uH; if(df>12) df-=24; if(df<-12) df+=24; return (df>=0?'+':'-') + String(Math.abs(df)).padStart(2,'0') + ':00'; } catch(e2) { return '-03:00'; } } })()}}"
+            },
+            {
+              "name": "singleEvents",
+              "value": "true"
+            },
+            {
+              "name": "orderBy",
+              "value": "startTime"
+            },
+            {
+              "name": "maxResults",
+              "value": "50"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        0
+      ],
+      "id": "http-gcal-1",
+      "name": "HTTP Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "KWu5LPSNMJG7Tl8p",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// M2: Integração com src/calendar/slots.js via require()\n// Timezone fixo: America/Sao_Paulo (override se tenant não especificar)\nconst { calculateAvailableSlots } = require('/home/eduardo/unico_nexus_ai_codex/src/calendar/slots.js');\n\nconst tenantConfig = $('Get Tenant Config').first().json;\nconst date = $('Parse Input').first().json.date;\nconst gcalResponse = $('HTTP Google Calendar').first().json;\nconst events = gcalResponse.items || [];\n\n// Garante timezone America/Sao_Paulo como default\nconst configWithTz = {\n  ...tenantConfig,\n  timezone: tenantConfig.timezone || 'America/Sao_Paulo'\n};\n\nconst result = calculateAvailableSlots({\n  tenantConfig: configWithTz,\n  events,\n  date,\n  maxSlots: 6\n});\n\n// Enriquecer mensagem com separação manhã/tarde\nconst morningSlots = result.available_slots.filter(s => parseInt(s.split(':')[0]) < 12);\nconst afternoonSlots = result.available_slots.filter(s => parseInt(s.split(':')[0]) >= 12);\n\nlet msg = result.message;\nif (result.available_slots.length > 0) {\n  msg = 'Horários disponíveis para ' + date + ': ';\n  if (morningSlots.length > 0) msg += 'Manhã: ' + morningSlots.join(', ');\n  if (afternoonSlots.length > 0) msg += ' | Tarde: ' + afternoonSlots.join(', ');\n  msg += ' (total: ' + result.total_available + ' slots livres)';\n}\n\nreturn [{\n  json: {\n    date: result.date,\n    available_slots: result.available_slots,\n    all_available_slots: result.all_available_slots,\n    total_available: result.total_available,\n    doctor_name: result.doctor_name,\n    timezone: configWithTz.timezone,\n    message: msg,\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        0
+      ],
+      "id": "calc-slots-1",
+      "name": "Calcula Slots"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Parse Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Input": {
+      "main": [
+        [
+          {
+            "node": "Get Tenant Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Tenant Config": {
+      "main": [
+        [
+          {
+            "node": "HTTP Google Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Google Calendar": {
+      "main": [
+        [
+          {
+            "node": "Calcula Slots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "47faa10f-24f0-457e-9ebc-4253e1b8f903",
+  "activeVersionId": "47faa10f-24f0-457e-9ebc-4253e1b8f903",
+  "versionCounter": 74,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-05-13T02:20:44.665Z",
+      "createdAt": "2026-05-13T02:20:44.665Z",
+      "role": "workflow:owner",
+      "workflowId": "o84WkqYpckLnzrKo",
+      "projectId": "Z8tkAxgCtRlf8MQm",
+      "project": {
+        "updatedAt": "2026-04-30T23:33:32.822Z",
+        "createdAt": "2026-04-30T23:16:50.387Z",
+        "id": "Z8tkAxgCtRlf8MQm",
+        "name": "Eduardo de Souza <eduardo._ss@hotmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "b469baf6-d065-4707-b111-1c7d428d25cf"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-05-20T00:36:14.624Z",
+    "createdAt": "2026-05-20T00:36:14.624Z",
+    "versionId": "47faa10f-24f0-457e-9ebc-4253e1b8f903",
+    "workflowId": "o84WkqYpckLnzrKo",
+    "nodes": [
+      {
+        "parameters": {},
+        "id": "trigger-tool",
+        "name": "When Executed by Another Workflow",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "mode": "runOnceForAllItems",
+          "jsCode": "// Parse input do toolWorkflow v2\nconst input = $('When Executed by Another Workflow').first().json;\nlet date = input.date;\nlet tenant_id = input.tenant_id;\n\nif (!date && input.query) {\n  try {\n    const parsed = JSON.parse(input.query);\n    date = parsed.date || parsed.data || input.query;\n    tenant_id = parsed.tenant_id || tenant_id;\n  } catch(e) {\n    date = input.query;\n  }\n}\n\nif (date && date.includes('/')) {\n  const parts = date.split('/');\n  if (parts.length === 3) {\n    date = parts[2] + '-' + parts[1].padStart(2,'0') + '-' + parts[0].padStart(2,'0');\n  }\n}\n\nreturn [{\n  json: {\n    date: date,\n    tenant_id: tenant_id || '00000000-0000-0000-0000-000000000001'\n  }\n}];"
+        },
+        "id": "node-parse-input",
+        "name": "Parse Input",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          200,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "SELECT calendar_id, working_hours, slot_duration_min, doctor_name, timezone FROM tenants WHERE id = '{{ $('Parse Input').first().json.tenant_id }}' LIMIT 1;",
+          "options": {}
+        },
+        "id": "node-get-tenant",
+        "name": "Get Tenant Config",
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.5,
+        "position": [
+          440,
+          300
+        ],
+        "credentials": {
+          "postgres": {
+            "id": "PWa7v9UzI25jRF25",
+            "name": "Neon PostgreSQL"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "method": "GET",
+          "url": "=https://www.googleapis.com/calendar/v3/calendars/{{ encodeURIComponent($('Get Tenant Config').first().json.calendar_id || 'primary') }}/events",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "googleCalendarOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "timeMin",
+                "value": "={{ $('Parse Input').first().json.date }}T00:00:00{{ (() => { const tz = $('Get Tenant Config').first().json.timezone || 'America/Sao_Paulo'; try { const d = new Date($('Parse Input').first().json.date + 'T12:00:00Z'); const fmt = (t) => new Intl.DateTimeFormat('en-US', { timeZone: t, hour:'numeric', minute:'numeric', hour12:false }).formatToParts(d); const utcH = parseInt(fmt('UTC').find(p=>p.type==='hour').value); const locH = parseInt(fmt(tz).find(p=>p.type==='hour').value); let diff = locH - utcH; if(diff>12) diff-=24; if(diff<-12) diff+=24; return (diff>=0?'+':'-') + String(Math.abs(diff)).padStart(2,'0') + ':00'; } catch(e) { const tz2 = \\$('Get Tenant Config').first().json.timezone || 'America/Sao_Paulo'; try { const d2 = new Date(\\$('Parse Input').first().json.date + 'T12:00:00Z'); const fmt2 = (t) => new Intl.DateTimeFormat('en-US', { timeZone: t, hour:'numeric', minute:'numeric', hour12:false }).formatToParts(d2); const uH = parseInt(fmt2('UTC').find(p=>p.type==='hour').value); const lH = parseInt(fmt2(tz2).find(p=>p.type==='hour').value); let df = lH - uH; if(df>12) df-=24; if(df<-12) df+=24; return (df>=0?'+':'-') + String(Math.abs(df)).padStart(2,'0') + ':00'; } catch(e2) { return '-03:00'; } } })()}}"
+              },
+              {
+                "name": "timeMax",
+                "value": "={{ $('Parse Input').first().json.date }}T23:59:59{{ (() => { const tz = $('Get Tenant Config').first().json.timezone || 'America/Sao_Paulo'; try { const d = new Date($('Parse Input').first().json.date + 'T12:00:00Z'); const fmt = (t) => new Intl.DateTimeFormat('en-US', { timeZone: t, hour:'numeric', minute:'numeric', hour12:false }).formatToParts(d); const utcH = parseInt(fmt('UTC').find(p=>p.type==='hour').value); const locH = parseInt(fmt(tz).find(p=>p.type==='hour').value); let diff = locH - utcH; if(diff>12) diff-=24; if(diff<-12) diff+=24; return (diff>=0?'+':'-') + String(Math.abs(diff)).padStart(2,'0') + ':00'; } catch(e) { const tz2 = \\$('Get Tenant Config').first().json.timezone || 'America/Sao_Paulo'; try { const d2 = new Date(\\$('Parse Input').first().json.date + 'T12:00:00Z'); const fmt2 = (t) => new Intl.DateTimeFormat('en-US', { timeZone: t, hour:'numeric', minute:'numeric', hour12:false }).formatToParts(d2); const uH = parseInt(fmt2('UTC').find(p=>p.type==='hour').value); const lH = parseInt(fmt2(tz2).find(p=>p.type==='hour').value); let df = lH - uH; if(df>12) df-=24; if(df<-12) df+=24; return (df>=0?'+':'-') + String(Math.abs(df)).padStart(2,'0') + ':00'; } catch(e2) { return '-03:00'; } } })()}}"
+              },
+              {
+                "name": "singleEvents",
+                "value": "true"
+              },
+              {
+                "name": "orderBy",
+                "value": "startTime"
+              },
+              {
+                "name": "maxResults",
+                "value": "50"
+              }
+            ]
+          },
+          "options": {
+            "response": {
+              "response": {
+                "neverError": true
+              }
+            }
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          800,
+          0
+        ],
+        "id": "http-gcal-1",
+        "name": "HTTP Google Calendar",
+        "credentials": {
+          "googleCalendarOAuth2Api": {
+            "id": "KWu5LPSNMJG7Tl8p",
+            "name": "Google Calendar account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "// M2: Integração com src/calendar/slots.js via require()\n// Timezone fixo: America/Sao_Paulo (override se tenant não especificar)\nconst { calculateAvailableSlots } = require('/home/eduardo/unico_nexus_ai_codex/src/calendar/slots.js');\n\nconst tenantConfig = $('Get Tenant Config').first().json;\nconst date = $('Parse Input').first().json.date;\nconst gcalResponse = $('HTTP Google Calendar').first().json;\nconst events = gcalResponse.items || [];\n\n// Garante timezone America/Sao_Paulo como default\nconst configWithTz = {\n  ...tenantConfig,\n  timezone: tenantConfig.timezone || 'America/Sao_Paulo'\n};\n\nconst result = calculateAvailableSlots({\n  tenantConfig: configWithTz,\n  events,\n  date,\n  maxSlots: 6\n});\n\n// Enriquecer mensagem com separação manhã/tarde\nconst morningSlots = result.available_slots.filter(s => parseInt(s.split(':')[0]) < 12);\nconst afternoonSlots = result.available_slots.filter(s => parseInt(s.split(':')[0]) >= 12);\n\nlet msg = result.message;\nif (result.available_slots.length > 0) {\n  msg = 'Horários disponíveis para ' + date + ': ';\n  if (morningSlots.length > 0) msg += 'Manhã: ' + morningSlots.join(', ');\n  if (afternoonSlots.length > 0) msg += ' | Tarde: ' + afternoonSlots.join(', ');\n  msg += ' (total: ' + result.total_available + ' slots livres)';\n}\n\nreturn [{\n  json: {\n    date: result.date,\n    available_slots: result.available_slots,\n    all_available_slots: result.all_available_slots,\n    total_available: result.total_available,\n    doctor_name: result.doctor_name,\n    timezone: configWithTz.timezone,\n    message: msg,\n  }\n}];\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1000,
+          0
+        ],
+        "id": "calc-slots-1",
+        "name": "Calcula Slots"
+      }
+    ],
+    "connections": {
+      "When Executed by Another Workflow": {
+        "main": [
+          [
+            {
+              "node": "Parse Input",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Input": {
+        "main": [
+          [
+            {
+              "node": "Get Tenant Config",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Tenant Config": {
+        "main": [
+          [
+            {
+              "node": "HTTP Google Calendar",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HTTP Google Calendar": {
+        "main": [
+          [
+            {
+              "node": "Calcula Slots",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "Eduardo de Souza",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-05-20T00:36:15.235Z",
+        "id": 997,
+        "workflowId": "o84WkqYpckLnzrKo",
+        "versionId": "47faa10f-24f0-457e-9ebc-4253e1b8f903",
+        "event": "activated",
+        "userId": "b469baf6-d065-4707-b111-1c7d428d25cf"
+      },
+      {
+        "createdAt": "2026-05-20T00:36:14.919Z",
+        "id": 996,
+        "workflowId": "o84WkqYpckLnzrKo",
+        "versionId": "47faa10f-24f0-457e-9ebc-4253e1b8f903",
+        "event": "deactivated",
+        "userId": "b469baf6-d065-4707-b111-1c7d428d25cf"
+      }
+    ]
+  }
+}

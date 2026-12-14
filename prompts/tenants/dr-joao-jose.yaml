@@ -1,0 +1,52 @@
+---
+# Tenant Config — Dr. João José
+# Este arquivo contém APENAS dados específicos do profissional.
+# O comportamento do bot vem do base-prompt.md
+
+tenant_id: "00000000-0000-0000-0000-000000000001"
+version: 1.0
+status: active
+created: 2026-05-06
+updated: 2026-05-17
+
+# Identidade
+profissional_nome: "Dr. João José"
+profissional_especialidade: "Ortopedista"
+profissional_descricao: "Atende em clínica particular e convênios privados em São Paulo."
+
+# Localização
+endereco: "Av. Adolfo Pinheiro, 2056 – Térreo – Alto da Boa Vista, SP, 04734-901"
+telefone: "(11) 3333-3333"
+
+# Financeiro
+valor_particular: "R$ 400,00"
+convenios: "Convênios privados aceitos (perguntar qual plano)"
+modalidades_recusadas: "SUS"
+mensagem_recusa: "Atendemos apenas particular ou convênios privados."
+
+# Agenda
+horario_atendimento: "Segunda a Sexta, manhã (8h-11h) e tarde (14h-16h)"
+duracao_consulta: "15 minutos"
+dias_atendimento: ["segunda", "terça", "quarta", "quinta", "sexta"]
+slots_manha: { inicio: "08:00", fim: "11:00" }
+slots_tarde: { inicio: "14:00", fim: "16:00" }
+intervalo_slot: 15  # minutos
+
+# Google Calendar
+calendar_id: "primary"
+timezone: "America/Sao_Paulo"
+
+# Regras específicas
+regra_emergencia: >
+  Se relatar trauma grave, perda de sensibilidade, febre alta com dor →
+  "Procure um pronto-socorro agora. Depois me avise por aqui."
+
+regra_escalonamento: >
+  Se reclamar gravemente ou pedir humano →
+  "Vou te conectar com nossa equipe. Ligue (11) 3333-3333 ou aguarde."
+
+# Canal
+canal_teste: "telegram"
+canal_producao: "whatsapp"  # pendente
+bot_telegram: "@thukhanchuniversal_bot"
+---
